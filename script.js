@@ -13,7 +13,7 @@ async function loadDemo(id){
 }
 function showDemo(id){
  box.dataset.id=id
- box.textContent='Loading sample…'
+ box.textContent='Loading preview…'
  loadDemo(id).catch(()=>{box.innerHTML='<button>Retry preview</button>';box.firstChild.onclick=()=>showDemo(id)})
 }
 if(box){

@@ -98,3 +98,4 @@ header .brand,header .cta{white-space:nowrap}
 #photo{border-radius:15px}#photo img{margin:auto}
 @media(max-width:800px){.feature .slides{width:100%}.reel{gap:6px}.slidebar{gap:6px}.slidebar span{font-size:13px}}
 @media(max-width:374px){.reel img{width:12vw;height:44px}.reel{gap:4px}}
+.case{display:block;padding:0;background:none}.case>div:first-child{margin-bottom:24px}.case>div:first-child h2{margin-bottom:12px}.case .demo{box-shadow:none}.demo{min-width:0}

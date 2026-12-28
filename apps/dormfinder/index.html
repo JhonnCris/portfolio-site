@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dorm/BH Finder – Davao</title><link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/MarkerCluster.css"><link rel="stylesheet" href="/MarkerCluster.Default.css"><link rel="stylesheet" href="app.css"><body class="page-finder"><header class="topbar"><a class="brand" href="#main">Dorm/BH Finder <span>Davao</span></a><nav><a href="#main" aria-current="page">Find a place</a><span id="authSlot">Student</span></nav></header>
+<main id="main" class="finder">
+    <section class="map-wrap" aria-label="Map">
+        <div class="map-canvas">
+            <div id="map" aria-label="Map of accommodations in Davao"></div>
+            <div id="walkSummary" aria-hidden="true"></div>
+            <button type="button" id="areaBtn" class="btn area-btn" hidden>Search this area</button>
+            <div id="mapError" role="status" hidden>Map unavailable. You can still browse places below.
+                <button class="link" id="retryMap" type="button">Retry map</button>
+            </div>
+        </div>
+        <div class="map-tools">
+            <select id="placePicker" aria-label="Preview a place on the map" disabled><option value="">Choose a place</option></select>
+            <button class="btn btn-ghost" id="recenter" type="button">Recenter</button>
+            <button class="btn btn-ghost" id="togglePanel" aria-expanded="true" aria-controls="placesPanel" type="button">Hide list</button>
+        </div>
+    </section>
+    <section class="panel" id="placesPanel" aria-label="Places">
+      <div id="preview" tabindex="-1" aria-label="Place preview" role="region" hidden></div>
+      <div id="results">
+        <div class="filters">
+            <div class="search-tools">
+            <label class="search">
+                <span class="sr">Search by name, street, or barangay</span>
+                <input id="q" maxlength="100" type="search" placeholder="Name, street, or barangay">
+            </label>
+            <button type="button" class="btn" id="toggleFilters" aria-expanded="false" aria-controls="moreFilters">Filters</button>
+            </div>
+
+            <div class="row2">
+                <label>Near a school
+                    <select id="school"><option value="">Anywhere in Davao</option></select>
+                </label>
+                <label>Within
+                    <select id="radius">
+                        <option value="1">1 km</option><option value="2">2 km</option>
+                        <option value="3" selected>3 km</option><option value="5">5 km</option><option value="10">10 km</option>
+                    </select>
+                </label>
+            </div>
+            <div class="filter-links">
+                <button type="button" class="link" id="nearMe">Use my location</button>
+                <label class="check"><input id="withPhotos" type="checkbox"> With photos</label>
+                <button type="button" class="link" id="resetFilters">Clear filters</button>
+            </div>
+            <p id="nearChip" class="chip-note" hidden></p>
+
+            <div id="moreFilters" hidden>
+            <div class="seg" id="typeSeg" role="group" aria-label="Type of place">
+                <button type="button" data-type="" class="on">All</button>
+                <button type="button" data-type="dorm">Dormitory</button><button type="button" data-type="boarding_house">Boarding house</button><button type="button" data-type="bedspace">Bedspace</button><button type="button" data-type="apartment">Apartment</button>
+            </div>
+
+            <div class="row3">
+                <label>Min ₱ <input id="minPrice" type="number" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+                <label>Max ₱ <input id="maxPrice" type="number" min="0" step="100" inputmode="numeric" placeholder="any"></label>
+                <label>Stay for
+                    <select id="gender">
+                        <option value="">Anyone</option><option value="female">Women</option><option value="male">Men</option>
+                    </select>
+                </label>
+            </div>
+
+            <details class="amen">
+                <summary>Amenities <span id="amenCount"></span></summary>
+                <div id="amenList" class="amen-list"></div>
+            </details>
+
+            <div class="row2 tight">
+                <label class="check"><input id="available" type="checkbox"> Rooms available now</label>
+                <label class="check"><input id="savedOnly" type="checkbox"> Saved only</label>
+                <label class="check"><input id="priced" type="checkbox"> Only places with a listed price</label>
+            </div>
+            <button type="button" class="link" id="shareSaved" hidden>Copy a link to share my saved places</button>
+            <button class="btn" id="showResults" type="button">Show results</button>
+            </div>
+        </div>
+        <div class="results-head">
+            <h1 id="count" aria-live="polite">Loading places…</h1>
+            <label><span class="sr">Sort by</span>
+                <select id="sort">
+                    <option value="newest">Newest</option>
+                    <option value="price_asc">Price, low to high</option>
+                    <option value="price_desc">Price, high to low</option>
+                    <option value="rating">Best rated</option>
+                    <option value="nearest" disabled>Nearest</option>
+                </select>
+            </label>
+        </div>
+
+        <p id="idsChip" class="chip-note" hidden>Showing a shared shortlist. <button type="button" class="link" id="clearIds">Show all places</button></p>
+        <p id="areaChip" class="chip-note" hidden>Showing only the map area you searched. <button type="button" class="link" id="clearArea">Show all</button></p>
+        <div id="list" class="list"></div>
+        <button class="btn btn-ghost" id="loadMore" type="button" hidden>Show more places</button>
+        <p class="credit">Places marked <strong>Not yet claimed</strong> come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (© OpenStreetMap contributors). Rates and availability are unconfirmed until the owner claims the place.</p>
+      </div>
+    </section>
+</main>
+
+<div id="compareBar" class="compare-bar" hidden>
+    <span id="compareText"></span>
+    <button type="button" class="btn btn-sm" id="compareOpen">Compare</button>
+    <button type="button" class="link" id="compareClear">Clear</button>
+</div>
+
+<dialog id="compareDlg" class="dialog dialog-wide">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <h2>Compare places</h2>
+    <div id="compareBody" style="overflow-x:auto"></div>
+    <p style="margin-top:12px"><button type="button" class="btn btn-ghost btn-sm" id="compareShare">Copy a link to this comparison</button></p>
+</dialog>
+
+<dialog id="detail" class="dialog dialog-wide" aria-label="Place details">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div id="detailBody"></div>
+</dialog>
+<div id="toast" class="toast" role="status"></div><script src="/leaflet.js"></script><script src="/leaflet.markercluster.js"></script><script src="data.js"></script><script src="provider.js"></script><script src="finder.js"></script>

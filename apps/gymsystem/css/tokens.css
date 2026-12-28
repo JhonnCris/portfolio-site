@@ -1,0 +1,38 @@
+/* Hallmark · v2.0.0 · scope: app foundation · built: GymSystem · redesign: incremental */
+/* Critique · Operate mode; retain the dark-sidebar operational shell and establish shared visual decisions. */
+:root {
+    --ds-page: #ffffff;
+    --ds-surface: #ffffff;
+    --ds-surface-muted: #f4f6fa;
+    --ds-ink: #142039;
+    --ds-muted: #475569;
+    --ds-line: #dbe2ef;
+    --ds-brand: #111e35;
+    --ds-sidebar: var(--ds-brand);
+    --ds-sidebar-ink: #ffffff;
+    --ds-brand-strong: #243856;
+    --ds-success: #0f5132;
+    --ds-warning: #8a6500;
+    --ds-danger: #8f1d1d;
+    --ds-tint: #eaf0f7;
+    --ds-focus: #35557c;
+    --ds-radius-sm: 8px;
+    --ds-radius-md: 14px;
+    --ds-radius-lg: 18px;
+    --ds-shadow-raised: 0 12px 30px rgb(28 28 30 / 10%);
+    --ds-font-body: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    --ds-font-heading: var(--ds-font-body);
+    --ds-control-height: 44px;
+    --ds-control-font: 600 .9375rem/1.35 var(--ds-font-body);
+    --ds-input-font: 400 1rem/1.4 var(--ds-font-body);
+    --ds-title: clamp(1.5rem, 2.2vw, 2rem);
+    --ds-section-title: 1.1875rem;
+    --ds-label: .875rem;
+    --ds-space-1: .25rem;
+    --ds-space-2: .5rem;
+    --ds-space-3: .75rem;
+    --ds-space-4: 1rem;
+    --ds-space-5: 1.5rem;
+    --ds-space-6: 2rem;
+    --ds-duration-fast: 160ms;
+}

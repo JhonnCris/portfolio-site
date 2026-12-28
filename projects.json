@@ -73,7 +73,7 @@
     "caption": "Scholarship search and provider directory",
     "flow": [
       "Students revisit scattered announcements",
-      "Search → Check eligibility → Save a program"
+      "Search → Save a program → Track its status"
     ],
     "need": "Our customers struggle to find information.",
     "live": "https://iskolink.onrender.com/"
@@ -199,7 +199,7 @@
     "caption": "Inside the WeDumbell admin portal",
     "flow": [
       "Staff reconcile receipts and membership lists",
-      "Select plan → Review payment → Activate membership"
+      "Open payments → Review request → Activate membership"
     ],
     "need": "Our payment and member records disagree."
   },
@@ -234,7 +234,7 @@
     "caption": "Android meal diary",
     "flow": [
       "People look up each meal by hand",
-      "Scan → Confirm portion → Update daily log"
+      "Find a food → Confirm portion → Update daily log"
     ],
     "need": "We need to log things on a phone."
   },

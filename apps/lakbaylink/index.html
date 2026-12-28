@@ -1,0 +1,864 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Explore Davao &amp; Samal — LakbayLink</title>
+    <link rel="stylesheet" href="app.css"><link rel="stylesheet" href="../browse.css"><link rel="stylesheet" href="/leaflet.css"><script src="/leaflet.js"></script></head>
+<body class="min-h-screen flex flex-col bg-canvas text-ink antialiased">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-forest focus:px-4 focus:py-2 focus:text-white">
+        Skip to main content
+    </a>
+    <header class="border-b border-border-subtle bg-canvas sticky top-0 z-40">
+        <div class="lakbay-container flex min-h-16 items-center justify-between gap-1 sm:gap-4">
+            <a href="" class="min-w-0 py-1">
+                <img src="lakbaylink-logo.png" alt="LakbayLink" class="h-6 sm:h-9 w-auto object-contain select-none">
+            </a>
+            <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-2 xl:gap-6 text-[11px] sm:text-sm font-medium text-ink-muted">
+                <a href="/explore" class="inline-flex min-h-11 items-center hover:text-ink text-ink font-semibold" aria-current="page">
+                    Explore
+                </a>
+                <a class="inline-flex min-h-11 items-center hover:text-ink" href="#categories">Discover</a>
+                <a class="inline-flex min-h-11 items-center hover:text-ink" href="/about">About LakbayLink</a>
+                <a href="/my-trips" class="hidden sm:inline-flex min-h-11 items-center hover:text-ink ">
+                    My trips
+                </a>
+            </nav>
+            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+                <div class="relative">
+                    <button type="button" aria-controls="currency-language-popover" aria-label="PHP ₱ · EN — Currency and language preferences" class="inline-flex min-h-11 items-center gap-1 rounded-lg border border-border-subtle bg-surface px-1.5 sm:px-3 text-xs font-medium text-ink hover:border-border-strong cursor-pointer whitespace-nowrap" aria-expanded="false">
+                        <i class="ph ph-globe text-sm text-forest shrink-0" aria-hidden="true"></i>
+                        <span class="sm:hidden">EN</span>
+                        <span class="hidden sm:inline">PHP ₱ · EN</span>
+                        <i class="ph ph-caret-down text-[10px] text-ink-muted shrink-0 hidden sm:inline" aria-hidden="true"></i>
+                    </button>
+                    <div id="currency-language-popover" role="dialog" aria-label="Display preferences" class="composer-shadow fixed inset-x-0 bottom-0 z-50 rounded-t-2xl border border-border-strong bg-surface p-5 sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-[340px] sm:rounded-xl" style="display: none;">
+                        <div class="mb-4 flex items-center justify-between border-b border-border-subtle pb-3">
+                            <h2 class="text-sm font-semibold text-ink">Display preferences</h2>
+                            <button type="button" class="inline-flex min-h-8 min-w-8 items-center justify-center rounded-md text-ink-muted hover:bg-canvas hover:text-ink cursor-pointer" aria-label="Close">
+                                <i class="ph ph-x text-sm" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <form method="post" class="space-y-4 text-xs">
+                            <div>
+                                <p class="mb-2 flex items-center gap-1.5 font-semibold text-ink">
+                                    <i class="ph ph-translate text-sm text-forest" aria-hidden="true"></i>
+                                    <span>Interface language</span>
+                                </p>
+                                <div class="grid gap-1.5" role="radiogroup" aria-label="Interface language">
+                                                                            <button type="button" role="radio" class="flex min-h-10 w-full items-center justify-between rounded-lg border px-3 text-left transition-colors cursor-pointer border-forest bg-forest-soft text-forest-soft-ink font-semibold" aria-checked="true">
+                                            <span>English</span>
+                                            <i class="ph-fill ph-check-circle text-base text-forest shrink-0" aria-hidden="true"></i>
+                                        </button>
+                                                                            <button type="button" role="radio" class="flex min-h-10 w-full items-center justify-between rounded-lg border px-3 text-left transition-colors cursor-pointer border-border-subtle bg-canvas text-ink hover:border-border-strong" aria-checked="false">
+                                            <span>Filipino</span>
+                                            <i class="ph-fill ph-check-circle text-base text-forest shrink-0" aria-hidden="true" style="display: none;"></i>
+                                        </button>
+                                                                            <button type="button" role="radio" class="flex min-h-10 w-full items-center justify-between rounded-lg border px-3 text-left transition-colors cursor-pointer border-border-subtle bg-canvas text-ink hover:border-border-strong" aria-checked="false">
+                                            <span>Bisaya (Cebuano)</span>
+                                            <i class="ph-fill ph-check-circle text-base text-forest shrink-0" aria-hidden="true" style="display: none;"></i>
+                                        </button>
+                                                                    </div>
+                                <p class="mt-1.5 text-[11px] leading-snug text-ink-muted">
+                                    Natural-language search understands English, Filipino, and Bisaya regardless of interface language.
+                                </p>
+                            </div>
+                            <div class="border-t border-border-subtle pt-3.5">
+                                <label for="pref-currency" class="mb-1.5 flex items-center gap-1.5 font-semibold text-ink">
+                                    <i class="ph ph-coins text-sm text-forest" aria-hidden="true"></i>
+                                    <span>Currency</span>
+                                </label>
+                                <select id="pref-currency" name="currency" class="min-h-10 w-full rounded-lg border border-border-strong bg-canvas px-3 text-xs text-ink">
+                                                                            <option value="PHP" selected="">Philippine Peso (PHP ₱)</option>
+                                                                            <option value="USD">US Dollar (USD $)</option>
+                                                                            <option value="EUR">Euro (EUR €)</option>
+                                                                            <option value="JPY">Japanese Yen (JPY ¥)</option>
+                                                                            <option value="SGD">Singapore Dollar (SGD S$)</option>
+                                                                    </select>
+                                <p class="mt-1.5 text-[11px] leading-snug text-ink-muted">
+                                                                            Showing original establishment PHP (₱) prices.
+                                                                    </p>
+                            </div>
+                            <div class="flex items-center justify-end gap-2 border-t border-border-subtle pt-3">
+                                <button type="button" class="min-h-9 rounded-md px-3 font-medium text-ink-muted hover:text-ink cursor-pointer">Cancel</button>
+                                <button type="submit" class="min-h-9 rounded-md bg-forest px-4 font-semibold text-white hover:bg-forest-hover cursor-pointer">Apply preferences</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                                                                    <a class="hidden min-h-10 items-center px-2 text-sm font-semibold text-forest xl:inline-flex" href="/register">Create an account</a>
+                    <a href="/login?intended=https%3A%2F%2Flakbaylink.ddnsfree.com%2Fexplore" aria-label="Sign in" class="inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-surface px-2.5 sm:px-3 text-sm font-medium text-ink hover:border-border-strong whitespace-nowrap">
+                        <i class="ph ph-user text-base" aria-hidden="true"></i>
+                        <span class="hidden sm:inline">Sign in</span>
+                    </a>
+                                                <button type="button" class="grid size-11 cursor-pointer place-items-center rounded-lg text-2xl lg:hidden" aria-controls="mobile-menu" aria-label="Menu" aria-expanded="false"><i class="ph ph-list" aria-hidden="true"></i></button>
+            </div>
+        </div>
+        <nav id="mobile-menu" class="lakbay-container grid max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border-subtle bg-canvas pb-3 text-sm text-evergreen lg:hidden" aria-label="Mobile" style="display: none;">
+            <a class="py-3" href="/explore">Explore destinations</a>
+            <a class="py-3" href="#categories">Discover</a>
+            <a class="py-3" href="/about">About LakbayLink</a>
+            <a class="py-3" href="/my-trips">My trips</a>
+                            <a class="py-3" href="/register">Create an account</a>
+                    </nav>
+    </header>
+        <main id="main-content" class="relative flex-1">
+        <div class="pb-20">
+    <section class="relative overflow-x-clip border-b border-border-subtle bg-canvas py-5" aria-label="Search and refine">
+        <div aria-hidden="true" class="pointer-events-none select-none overflow-hidden absolute inset-0">
+            <svg class="absolute right-0 top-0 h-full w-[320px] opacity-[0.13] text-sage" viewBox="0 0 320 120" fill="none" preserveAspectRatio="none">
+            <path d="M40 110C110 90 155 40 230 35C275 32 300 18 320 10" stroke="currentColor" stroke-width="1.1"></path>
+            <path d="M85 120C145 98 190 62 255 58C290 56 308 42 325 32" stroke="#B97550" stroke-width="1" stroke-dasharray="3 4"></path>
+        </svg>
+    </div>
+        <div class="lakbay-container relative space-y-3">
+            <div class="flex flex-wrap items-stretch gap-2.5">
+                <form method="get" role="search" class="relative flex min-h-11 min-w-0 flex-1 basis-[260px] items-center gap-2 rounded-lg border border-border-strong bg-surface px-3.5 focus-within:border-forest">
+                    <i class="ph ph-magnifying-glass text-base text-ink-muted shrink-0" aria-hidden="true"></i>
+                    <input type="text" name="q" role="combobox" aria-autocomplete="list" aria-controls="place-previews" maxlength="200" autocomplete="off" aria-label="Search destinations" placeholder="Search places, budget, or mood (EN / Filipino / Bisaya)..." class="min-w-0 flex-1 bg-transparent py-2 text-sm text-ink placeholder:text-ink-muted/80 focus:outline-none" aria-expanded="false">
+                    <span class="inline-flex items-center text-xs text-forest" role="status" aria-label="Updating results" style="display: none;">
+                        <i class="ph ph-circle-notch animate-spin text-base" aria-hidden="true"></i>
+                    </span>
+                    <button type="button" aria-label="Clear search" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-ink-muted hover:bg-canvas hover:text-ink cursor-pointer" style="display: none;">
+                        <i class="ph ph-x text-sm" aria-hidden="true"></i>
+                    </button>
+                    <div class="composer-shadow absolute inset-x-0 top-full z-30 mt-2 max-h-[min(48dvh,25rem)] overflow-y-auto overscroll-contain rounded-lg border border-border-strong bg-surface text-left text-sm text-ink" style="display: none;">
+    <p role="status" class="px-4 py-2 text-xs font-semibold text-ink-muted">
+        <span style="display: none;">Searching…</span>
+        <span style="display: none;">Search is unavailable. Please try again.</span>
+        <span>No matching places on LakbayLink.</span>
+        <span style="display: none;">Matching places</span>
+    </p>
+    <div role="listbox" id="place-previews" aria-label="Matching places">
+    </div>
+</div>
+                </form>
+                <div class="relative flex flex-wrap items-stretch gap-2 shrink-0">
+                    <button type="button" aria-controls="contextual-filters" class="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-medium text-ink hover:border-forest cursor-pointer" aria-expanded="false">
+                        <i class="ph ph-sliders-horizontal text-base" aria-hidden="true"></i>
+                        <span>Refine results</span>
+                    </button>
+                    <button type="button" aria-haspopup="dialog" class="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-medium text-ink hover:border-forest cursor-pointer">
+                        <i class="ph ph-map-trifold text-base" aria-hidden="true"></i>
+                        <span>Map view</span>
+                    </button>
+                    <form id="contextual-filters" method="get" class="composer-shadow fixed inset-x-0 bottom-0 z-50 max-h-[82vh] overflow-y-auto rounded-t-2xl border border-border-strong bg-surface p-5 sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-80 sm:rounded-lg" style="display: none;">
+                        <div class="mb-4 flex items-center justify-between">
+                            <h2 class="text-sm font-semibold text-ink">Refine results</h2>
+                            <button type="button" class="text-xs font-medium text-ink-muted hover:text-ink cursor-pointer">Close</button>
+                        </div>
+                        <div class="space-y-4 text-sm">
+                            <div>
+                                <label for="filter-cat" class="mb-1 block text-xs font-semibold text-ink-muted">Category</label>
+                                <select id="filter-cat" name="cat" class="min-h-10 w-full rounded-md border border-border-subtle bg-canvas px-3 text-sm">
+                                    <option value="">All categories</option>
+                                                                            <option value="dining">Restaurants &amp; dining</option>
+                                                                            <option value="cafes">Cafés &amp; coffee shops</option>
+                                                                            <option value="beaches">Beaches &amp; resorts</option>
+                                                                            <option value="hotels">Hotels &amp; accommodations</option>
+                                                                            <option value="stays">Staycations &amp; retreats</option>
+                                                                            <option value="nature">Nature &amp; adventure</option>
+                                                                            <option value="culture">Cultural &amp; historical</option>
+                                                                            <option value="recreation">Entertainment &amp; recreation</option>
+                                                                            <option value="tourism-services">Tourism services</option>
+                                                                    </select>
+                            </div>
+                            <div>
+                                <label for="filter-area" class="mb-1 block text-xs font-semibold text-ink-muted">Location</label>
+                                <select id="filter-area" name="area" class="min-h-10 w-full rounded-md border border-border-subtle bg-canvas px-3 text-sm">
+                                    <option value="">Davao &amp; Samal</option>
+                                                                            <option value="davao-city">Davao City</option>
+                                                                            <option value="samal-island">Island Garden City of Samal</option>
+                                                                    </select>
+                            </div>
+                            <div>
+                                <label for="filter-budget" class="mb-1 block text-xs font-semibold text-ink-muted">Maximum price (PHP)</label>
+                                <select id="filter-budget" name="budget" class="min-h-10 w-full rounded-md border border-border-subtle bg-canvas px-3 text-sm">
+                                    <option value="">Any budget</option>
+                                    <option value="300">Under ₱300</option>
+                                    <option value="500">Under ₱500</option>
+                                    <option value="1000">Under ₱1,000</option>
+                                    <option value="2500">Under ₱2,500</option>
+                                    <option value="5000">Under ₱5,000</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="filter-vibe" class="mb-1 block text-xs font-semibold text-ink-muted">Atmosphere</label>
+                                <select id="filter-vibe" name="atmosphere" class="min-h-10 w-full rounded-md border border-border-subtle bg-canvas px-3 text-sm">
+                                    <option value="">Any atmosphere</option>
+                                                                            <option value="family">Family-friendly</option>
+                                                                            <option value="romantic">Good for two</option>
+                                                                            <option value="barkada">Great for groups</option>
+                                                                            <option value="quiet">Quiet &amp; uncrowded</option>
+                                                                            <option value="scenic">Scenic views</option>
+                                                                    </select>
+                            </div>
+                                                        <fieldset>
+                                <legend class="mb-1.5 text-xs font-semibold text-ink-muted">Confirmed amenities</legend>
+                                <div class="space-y-1.5">
+                                                                            <label class="flex items-center gap-2 text-xs text-ink">
+                                            <input type="checkbox" name="amenities[]" value="parking" class="rounded border-border-strong text-forest">
+                                            <span>Parking</span>
+                                        </label>
+                                                                            <label class="flex items-center gap-2 text-xs text-ink">
+                                            <input type="checkbox" name="amenities[]" value="accessible" class="rounded border-border-strong text-forest">
+                                            <span>Step-free access</span>
+                                        </label>
+                                                                            <label class="flex items-center gap-2 text-xs text-ink">
+                                            <input type="checkbox" name="amenities[]" value="pool" class="rounded border-border-strong text-forest">
+                                            <span>Swimming pool</span>
+                                        </label>
+                                                                            <label class="flex items-center gap-2 text-xs text-ink">
+                                            <input type="checkbox" name="amenities[]" value="wifi" class="rounded border-border-strong text-forest">
+                                            <span>Wi-Fi</span>
+                                        </label>
+                                                                    </div>
+                            </fieldset>
+                        </div>
+                        <div class="mt-5 flex items-center justify-between gap-2 border-t border-border-subtle pt-3">
+                            <a href="/explore" class="text-xs font-semibold text-ink-muted hover:text-ink">Reset all</a>
+                            <button type="submit" class="inline-flex min-h-10 items-center rounded-md bg-forest px-4 text-xs font-semibold text-white hover:bg-forest-hover cursor-pointer">Apply filters</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div id="explore-intent-region">
+                            </div>
+        </div>
+    </section>
+    <div class="lakbay-container isolate py-7">
+        <div class="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+            <h1 class="font-serif text-[clamp(1.65rem,2.6vw,2.1rem)] font-medium text-ink">Places in Davao &amp; Samal</h1>
+            <span class="text-sm text-ink-muted">127 destinations</span>
+        </div>
+        <p role="alert" style="display: none;">Search is unavailable. Please try again.</p>
+        <div id="explore-results-region">
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <article class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sage hover:shadow-md">
+                <div class="relative shrink-0">
+                    <div class="relative overflow-hidden h-48 rounded-none">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=7.1162239%2C125.6706814" aria-haspopup="dialog" rel="noopener noreferrer" aria-label="View on map · Club Samal Resorts" title="View on map" class="group/pin z-20 flex items-center justify-center text-evergreen focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-forest relative h-full w-full flex-col gap-2 overflow-hidden bg-forest-soft hover:bg-surface-warm">
+            <div aria-hidden="true" class="pointer-events-none select-none overflow-hidden absolute inset-0">
+            <svg class="absolute right-0 top-0 h-full w-[320px] opacity-[0.13] text-sage" viewBox="0 0 320 120" fill="none" preserveAspectRatio="none">
+            <path d="M40 110C110 90 155 40 230 35C275 32 300 18 320 10" stroke="currentColor" stroke-width="1.1"></path>
+            <path d="M85 120C145 98 190 62 255 58C290 56 308 42 325 32" stroke="#B97550" stroke-width="1" stroke-dasharray="3 4"></path>
+        </svg>
+    </div>
+        <svg aria-hidden="true" viewBox="0 0 32 40" fill="currentColor" class="relative shrink-0 text-forest h-12 w-10">
+        <path fill-rule="evenodd" d="M16 0a15 15 0 0 0-15 15c0 9 11 21 15 25 4-4 15-16 15-25A15 15 0 0 0 16 0Zm0 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"></path>
+    </svg>
+            <span class="relative inline-flex items-center gap-1 text-sm font-semibold group-hover/pin:underline">
+            View on map <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </span>
+    </a>
+    </div>
+                    <button type="button" aria-label="Save Club Samal Resorts in this tab" class="lakbay-glass-pill absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-ink shadow-xs hover:text-forest cursor-pointer" aria-pressed="false">
+                        <i class="text-base ph ph-bookmark-simple" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="flex flex-1 flex-col justify-between gap-3 p-5">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+                            Beaches &amp; resorts <span class="text-terracotta-ink">·</span> Island Garden City of Samal
+                        </p>
+                        <h2 class="mt-1.5 flex items-baseline justify-between gap-2 font-serif text-xl font-medium leading-snug text-evergreen">
+                            <a href="/destinations/club-samal-resorts-030142" class="after:absolute after:inset-0 after:z-10 group-hover:text-forest focus:outline-none">
+                                Club Samal Resorts
+                            </a>
+                            <i class="ph ph-arrow-up-right text-sm text-ink-muted opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-forest shrink-0" aria-hidden="true"></i>
+                        </h2>
+                        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted line-clamp-2">Spend time on a private stretch of beach in Babak.</p>
+                    </div>
+                    <div class="space-y-2">
+                                                <a href="https://www.google.com/maps/search/?api=1&amp;query=Club%20Samal%20Resorts%20Purok%207%2C%20Barangay%20Caliclic%2C%20Babak%20District%2C%20Island%20Garden%20City%20of%20Samal%2C%20Davao%20Region%20Philippines" rel="noopener noreferrer" class="relative z-20 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-forest hover:underline focus-visible:underline">
+    <i class="ph ph-chats-circle text-lg" aria-hidden="true"></i>
+    Find reviews on Google Maps
+    <span class="sr-only"> · Club Samal Resorts · Opens in a new tab</span>
+    <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+</a>
+                        <div class="relative z-20 flex items-center justify-between gap-3 border-t border-border-subtle/70 pt-3">
+                            <div class="min-w-0">
+                                <span class="block text-sm font-semibold text-ink">Est. ₱9,300–₱16,950 per night</span>
+                                                            </div>
+                            <button type="button" class="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer border-border-subtle bg-canvas text-ink-muted hover:border-border-strong hover:text-ink">
+                                <i class="ph ph-scales text-sm" aria-hidden="true"></i>
+                                <span>Compare</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sage hover:shadow-md">
+                <div class="relative shrink-0">
+                    <div class="relative overflow-hidden h-48 rounded-none">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Dusit%20Thani%20Residence%20Davao%20Stella%20Hizon%20Reyes%20Drive%2C%20Bo.%20Pampanga%2C%20Buhangin%2C%20Davao%20City%2C%20Davao%20Region%20Philippines" aria-haspopup="dialog" rel="noopener noreferrer" aria-label="View on map · Dusit Thani Residence Davao" title="View on map" class="group/pin z-20 flex items-center justify-center text-evergreen focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-forest relative h-full w-full flex-col gap-2 overflow-hidden bg-forest-soft hover:bg-surface-warm">
+            <div aria-hidden="true" class="pointer-events-none select-none overflow-hidden absolute inset-0">
+            <svg class="absolute right-0 top-0 h-full w-[320px] opacity-[0.13] text-sage" viewBox="0 0 320 120" fill="none" preserveAspectRatio="none">
+            <path d="M40 110C110 90 155 40 230 35C275 32 300 18 320 10" stroke="currentColor" stroke-width="1.1"></path>
+            <path d="M85 120C145 98 190 62 255 58C290 56 308 42 325 32" stroke="#B97550" stroke-width="1" stroke-dasharray="3 4"></path>
+        </svg>
+    </div>
+        <svg aria-hidden="true" viewBox="0 0 32 40" fill="currentColor" class="relative shrink-0 text-forest h-12 w-10">
+        <path fill-rule="evenodd" d="M16 0a15 15 0 0 0-15 15c0 9 11 21 15 25 4-4 15-16 15-25A15 15 0 0 0 16 0Zm0 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"></path>
+    </svg>
+            <span class="relative inline-flex items-center gap-1 text-sm font-semibold group-hover/pin:underline">
+            View on map <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </span>
+    </a>
+    </div>
+                    <button type="button" aria-label="Save Dusit Thani Residence Davao in this tab" class="lakbay-glass-pill absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-ink shadow-xs hover:text-forest cursor-pointer" aria-pressed="false">
+                        <i class="text-base ph ph-bookmark-simple" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="flex flex-1 flex-col justify-between gap-3 p-5">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+                            Hotels &amp; accommodations <span class="text-terracotta-ink">·</span> Davao City
+                        </p>
+                        <h2 class="mt-1.5 flex items-baseline justify-between gap-2 font-serif text-xl font-medium leading-snug text-evergreen">
+                            <a href="/destinations/dusit-thani-residence-davao-26d72b" class="after:absolute after:inset-0 after:z-10 group-hover:text-forest focus:outline-none">
+                                Dusit Thani Residence Davao
+                            </a>
+                            <i class="ph ph-arrow-up-right text-sm text-ink-muted opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-forest shrink-0" aria-hidden="true"></i>
+                        </h2>
+                        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted line-clamp-2">Choose a hotel stay or a serviced residence in Buhangin.</p>
+                    </div>
+                    <div class="space-y-2">
+                                                <a href="https://www.google.com/maps/search/?api=1&amp;query=Dusit%20Thani%20Residence%20Davao%20Stella%20Hizon%20Reyes%20Drive%2C%20Bo.%20Pampanga%2C%20Buhangin%2C%20Davao%20City%2C%20Davao%20Region%20Philippines" rel="noopener noreferrer" class="relative z-20 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-forest hover:underline focus-visible:underline">
+    <i class="ph ph-chats-circle text-lg" aria-hidden="true"></i>
+    Find reviews on Google Maps
+    <span class="sr-only"> · Dusit Thani Residence Davao · Opens in a new tab</span>
+    <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+</a>
+                        <div class="relative z-20 flex items-center justify-between gap-3 border-t border-border-subtle/70 pt-3">
+                            <div class="min-w-0">
+                                <span class="block text-sm font-semibold text-ink">Est. ₱6,000–₱12,000 per night</span>
+                                                            </div>
+                            <button type="button" class="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer border-border-subtle bg-canvas text-ink-muted hover:border-border-strong hover:text-ink">
+                                <i class="ph ph-scales text-sm" aria-hidden="true"></i>
+                                <span>Compare</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sage hover:shadow-md">
+                <div class="relative shrink-0">
+                    <div class="relative overflow-hidden h-48 rounded-none">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Island%20Buenavista%20Resort%20Small%20Ligid%20Island%2C%20offshore%20of%20Babak%20District%2C%20Island%20Garden%20City%20of%20Samal%2C%20Davao%20Region%20Philippines" aria-haspopup="dialog" rel="noopener noreferrer" aria-label="View on map · The Island Buenavista Resort" title="View on map" class="group/pin z-20 flex items-center justify-center text-evergreen focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-forest relative h-full w-full flex-col gap-2 overflow-hidden bg-forest-soft hover:bg-surface-warm">
+            <div aria-hidden="true" class="pointer-events-none select-none overflow-hidden absolute inset-0">
+            <svg class="absolute right-0 top-0 h-full w-[320px] opacity-[0.13] text-sage" viewBox="0 0 320 120" fill="none" preserveAspectRatio="none">
+            <path d="M40 110C110 90 155 40 230 35C275 32 300 18 320 10" stroke="currentColor" stroke-width="1.1"></path>
+            <path d="M85 120C145 98 190 62 255 58C290 56 308 42 325 32" stroke="#B97550" stroke-width="1" stroke-dasharray="3 4"></path>
+        </svg>
+    </div>
+        <svg aria-hidden="true" viewBox="0 0 32 40" fill="currentColor" class="relative shrink-0 text-forest h-12 w-10">
+        <path fill-rule="evenodd" d="M16 0a15 15 0 0 0-15 15c0 9 11 21 15 25 4-4 15-16 15-25A15 15 0 0 0 16 0Zm0 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"></path>
+    </svg>
+            <span class="relative inline-flex items-center gap-1 text-sm font-semibold group-hover/pin:underline">
+            View on map <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </span>
+    </a>
+    </div>
+                    <button type="button" aria-label="Save The Island Buenavista Resort in this tab" class="lakbay-glass-pill absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-ink shadow-xs hover:text-forest cursor-pointer" aria-pressed="false">
+                        <i class="text-base ph ph-bookmark-simple" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="flex flex-1 flex-col justify-between gap-3 p-5">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+                            Staycations &amp; retreats <span class="text-terracotta-ink">·</span> Island Garden City of Samal
+                        </p>
+                        <h2 class="mt-1.5 flex items-baseline justify-between gap-2 font-serif text-xl font-medium leading-snug text-evergreen">
+                            <a href="/destinations/the-island-buenavista-resort-61b205" class="after:absolute after:inset-0 after:z-10 group-hover:text-forest focus:outline-none">
+                                The Island Buenavista Resort
+                            </a>
+                            <i class="ph ph-arrow-up-right text-sm text-ink-muted opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-forest shrink-0" aria-hidden="true"></i>
+                        </h2>
+                        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted line-clamp-2">Plan a group stay on a private island off Babak.</p>
+                    </div>
+                    <div class="space-y-2">
+                                                <a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Island%20Buenavista%20Resort%20Small%20Ligid%20Island%2C%20offshore%20of%20Babak%20District%2C%20Island%20Garden%20City%20of%20Samal%2C%20Davao%20Region%20Philippines" rel="noopener noreferrer" class="relative z-20 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-forest hover:underline focus-visible:underline">
+    <i class="ph ph-chats-circle text-lg" aria-hidden="true"></i>
+    Find reviews on Google Maps
+    <span class="sr-only"> · The Island Buenavista Resort · Opens in a new tab</span>
+    <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+</a>
+                        <div class="relative z-20 flex items-center justify-between gap-3 border-t border-border-subtle/70 pt-3">
+                            <div class="min-w-0">
+                                <span class="block text-sm font-semibold text-ink">Est. ₱137,000–₱149,000 per night</span>
+                                                            </div>
+                            <button type="button" class="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer border-border-subtle bg-canvas text-ink-muted hover:border-border-strong hover:text-ink">
+                                <i class="ph ph-scales text-sm" aria-hidden="true"></i>
+                                <span>Compare</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sage hover:shadow-md">
+                <div class="relative shrink-0">
+                    <div class="relative overflow-hidden h-48 rounded-none">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=7.0664364%2C125.6088143" aria-haspopup="dialog" rel="noopener noreferrer" aria-label="View on map · Glasshouse Coffee" title="View on map" class="group/pin z-20 flex items-center justify-center text-evergreen focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-forest relative h-full w-full flex-col gap-2 overflow-hidden bg-forest-soft hover:bg-surface-warm">
+            <div aria-hidden="true" class="pointer-events-none select-none overflow-hidden absolute inset-0">
+            <svg class="absolute right-0 top-0 h-full w-[320px] opacity-[0.13] text-sage" viewBox="0 0 320 120" fill="none" preserveAspectRatio="none">
+            <path d="M40 110C110 90 155 40 230 35C275 32 300 18 320 10" stroke="currentColor" stroke-width="1.1"></path>
+            <path d="M85 120C145 98 190 62 255 58C290 56 308 42 325 32" stroke="#B97550" stroke-width="1" stroke-dasharray="3 4"></path>
+        </svg>
+    </div>
+        <svg aria-hidden="true" viewBox="0 0 32 40" fill="currentColor" class="relative shrink-0 text-forest h-12 w-10">
+        <path fill-rule="evenodd" d="M16 0a15 15 0 0 0-15 15c0 9 11 21 15 25 4-4 15-16 15-25A15 15 0 0 0 16 0Zm0 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"></path>
+    </svg>
+            <span class="relative inline-flex items-center gap-1 text-sm font-semibold group-hover/pin:underline">
+            View on map <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </span>
+    </a>
+    </div>
+                    <button type="button" aria-label="Save Glasshouse Coffee in this tab" class="lakbay-glass-pill absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-ink shadow-xs hover:text-forest cursor-pointer" aria-pressed="false">
+                        <i class="text-base ph ph-bookmark-simple" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="flex flex-1 flex-col justify-between gap-3 p-5">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+                            Cafés &amp; coffee shops <span class="text-terracotta-ink">·</span> Davao City
+                        </p>
+                        <h2 class="mt-1.5 flex items-baseline justify-between gap-2 font-serif text-xl font-medium leading-snug text-evergreen">
+                            <a href="/destinations/glasshouse-coffee-5a77f3" class="after:absolute after:inset-0 after:z-10 group-hover:text-forest focus:outline-none">
+                                Glasshouse Coffee
+                            </a>
+                            <i class="ph ph-arrow-up-right text-sm text-ink-muted opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-forest shrink-0" aria-hidden="true"></i>
+                        </h2>
+                        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted line-clamp-2">Have specialty coffee in the garden of Oboza Heritage House.</p>
+                    </div>
+                    <div class="space-y-2">
+                                                <a href="https://www.google.com/maps/search/?api=1&amp;query=Glasshouse%20Coffee%20Garden%20of%20Oboza%20Heritage%20House%2C%20143%20Rizal%20St.%2C%20Poblacion%20District%2C%20Davao%20City%2C%20Davao%20Region%20Philippines" rel="noopener noreferrer" class="relative z-20 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-forest hover:underline focus-visible:underline">
+    <i class="ph ph-chats-circle text-lg" aria-hidden="true"></i>
+    Find reviews on Google Maps
+    <span class="sr-only"> · Glasshouse Coffee · Opens in a new tab</span>
+    <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+</a>
+                        <div class="relative z-20 flex items-center justify-between gap-3 border-t border-border-subtle/70 pt-3">
+                            <div class="min-w-0">
+                                <span class="block text-sm font-semibold text-ink">Est. ₱30–₱250 per person</span>
+                                                            </div>
+                            <button type="button" class="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer border-border-subtle bg-canvas text-ink-muted hover:border-border-strong hover:text-ink">
+                                <i class="ph ph-scales text-sm" aria-hidden="true"></i>
+                                <span>Compare</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sage hover:shadow-md">
+                <div class="relative shrink-0">
+                    <div class="relative overflow-hidden h-48 rounded-none">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=7.0680208%2C125.6061535" aria-haspopup="dialog" rel="noopener noreferrer" aria-label="View on map · Bondi &amp; Bourke Davao" title="View on map" class="group/pin z-20 flex items-center justify-center text-evergreen focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-forest relative h-full w-full flex-col gap-2 overflow-hidden bg-forest-soft hover:bg-surface-warm">
+            <div aria-hidden="true" class="pointer-events-none select-none overflow-hidden absolute inset-0">
+            <svg class="absolute right-0 top-0 h-full w-[320px] opacity-[0.13] text-sage" viewBox="0 0 320 120" fill="none" preserveAspectRatio="none">
+            <path d="M40 110C110 90 155 40 230 35C275 32 300 18 320 10" stroke="currentColor" stroke-width="1.1"></path>
+            <path d="M85 120C145 98 190 62 255 58C290 56 308 42 325 32" stroke="#B97550" stroke-width="1" stroke-dasharray="3 4"></path>
+        </svg>
+    </div>
+        <svg aria-hidden="true" viewBox="0 0 32 40" fill="currentColor" class="relative shrink-0 text-forest h-12 w-10">
+        <path fill-rule="evenodd" d="M16 0a15 15 0 0 0-15 15c0 9 11 21 15 25 4-4 15-16 15-25A15 15 0 0 0 16 0Zm0 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"></path>
+    </svg>
+            <span class="relative inline-flex items-center gap-1 text-sm font-semibold group-hover/pin:underline">
+            View on map <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </span>
+    </a>
+    </div>
+                    <button type="button" aria-label="Save Bondi &amp; Bourke Davao in this tab" class="lakbay-glass-pill absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-ink shadow-xs hover:text-forest cursor-pointer" aria-pressed="false">
+                        <i class="text-base ph ph-bookmark-simple" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="flex flex-1 flex-col justify-between gap-3 p-5">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+                            Restaurants &amp; dining <span class="text-terracotta-ink">·</span> Davao City
+                        </p>
+                        <h2 class="mt-1.5 flex items-baseline justify-between gap-2 font-serif text-xl font-medium leading-snug text-evergreen">
+                            <a href="/destinations/bondi-bourke-davao-853909" class="after:absolute after:inset-0 after:z-10 group-hover:text-forest focus:outline-none">
+                                Bondi &amp; Bourke Davao
+                            </a>
+                            <i class="ph ph-arrow-up-right text-sm text-ink-muted opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-forest shrink-0" aria-hidden="true"></i>
+                        </h2>
+                        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted line-clamp-2">Steaks and meat pies are among the Australian dishes on the menu.</p>
+                    </div>
+                    <div class="space-y-2">
+                                                <a href="https://www.google.com/maps/search/?api=1&amp;query=Bondi%20%26%20Bourke%20Davao%20115%20P.%20Pelayo%20Street%2C%20Poblacion%20District%2C%20Davao%20City%2C%20Davao%20Region%20Philippines" rel="noopener noreferrer" class="relative z-20 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-forest hover:underline focus-visible:underline">
+    <i class="ph ph-chats-circle text-lg" aria-hidden="true"></i>
+    Find reviews on Google Maps
+    <span class="sr-only"> · Bondi &amp; Bourke Davao · Opens in a new tab</span>
+    <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+</a>
+                        <div class="relative z-20 flex items-center justify-between gap-3 border-t border-border-subtle/70 pt-3">
+                            <div class="min-w-0">
+                                <span class="block text-sm font-semibold text-ink">Est. ₱500–₱2,000 per person</span>
+                                                            </div>
+                            <button type="button" class="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer border-border-subtle bg-canvas text-ink-muted hover:border-border-strong hover:text-ink">
+                                <i class="ph ph-scales text-sm" aria-hidden="true"></i>
+                                <span>Compare</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sage hover:shadow-md">
+                <div class="relative shrink-0">
+                    <div class="relative overflow-hidden h-48 rounded-none">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=D%27%20Bone%20Collector%20Museum%2076-A%20San%20Pedro%20St.%2C%20Poblacion%20District%2C%20Davao%20City%2C%20Davao%20Region%20Philippines" aria-haspopup="dialog" rel="noopener noreferrer" aria-label="View on map · D' Bone Collector Museum" title="View on map" class="group/pin z-20 flex items-center justify-center text-evergreen focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-forest relative h-full w-full flex-col gap-2 overflow-hidden bg-forest-soft hover:bg-surface-warm">
+            <div aria-hidden="true" class="pointer-events-none select-none overflow-hidden absolute inset-0">
+            <svg class="absolute right-0 top-0 h-full w-[320px] opacity-[0.13] text-sage" viewBox="0 0 320 120" fill="none" preserveAspectRatio="none">
+            <path d="M40 110C110 90 155 40 230 35C275 32 300 18 320 10" stroke="currentColor" stroke-width="1.1"></path>
+            <path d="M85 120C145 98 190 62 255 58C290 56 308 42 325 32" stroke="#B97550" stroke-width="1" stroke-dasharray="3 4"></path>
+        </svg>
+    </div>
+        <svg aria-hidden="true" viewBox="0 0 32 40" fill="currentColor" class="relative shrink-0 text-forest h-12 w-10">
+        <path fill-rule="evenodd" d="M16 0a15 15 0 0 0-15 15c0 9 11 21 15 25 4-4 15-16 15-25A15 15 0 0 0 16 0Zm0 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"></path>
+    </svg>
+            <span class="relative inline-flex items-center gap-1 text-sm font-semibold group-hover/pin:underline">
+            View on map <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </span>
+    </a>
+    </div>
+                    <button type="button" aria-label="Save D' Bone Collector Museum in this tab" class="lakbay-glass-pill absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-ink shadow-xs hover:text-forest cursor-pointer" aria-pressed="false">
+                        <i class="text-base ph ph-bookmark-simple" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="flex flex-1 flex-col justify-between gap-3 p-5">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+                            Cultural &amp; historical <span class="text-terracotta-ink">·</span> Davao City
+                        </p>
+                        <h2 class="mt-1.5 flex items-baseline justify-between gap-2 font-serif text-xl font-medium leading-snug text-evergreen">
+                            <a href="/destinations/d-bone-collector-museum-307c4e" class="after:absolute after:inset-0 after:z-10 group-hover:text-forest focus:outline-none">
+                                D' Bone Collector Museum
+                            </a>
+                            <i class="ph ph-arrow-up-right text-sm text-ink-muted opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-forest shrink-0" aria-hidden="true"></i>
+                        </h2>
+                        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted line-clamp-2">Examine animal skeletons and specimens at this natural history museum.</p>
+                    </div>
+                    <div class="space-y-2">
+                                                <a href="https://www.google.com/maps/search/?api=1&amp;query=D%27%20Bone%20Collector%20Museum%2076-A%20San%20Pedro%20St.%2C%20Poblacion%20District%2C%20Davao%20City%2C%20Davao%20Region%20Philippines" rel="noopener noreferrer" class="relative z-20 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-forest hover:underline focus-visible:underline">
+    <i class="ph ph-chats-circle text-lg" aria-hidden="true"></i>
+    Find reviews on Google Maps
+    <span class="sr-only"> · D' Bone Collector Museum · Opens in a new tab</span>
+    <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+</a>
+                        <div class="relative z-20 flex items-center justify-between gap-3 border-t border-border-subtle/70 pt-3">
+                            <div class="min-w-0">
+                                <span class="block text-sm font-semibold text-ink">Est. ₱150–₱250 per person</span>
+                                                            </div>
+                            <button type="button" class="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer border-border-subtle bg-canvas text-ink-muted hover:border-border-strong hover:text-ink">
+                                <i class="ph ph-scales text-sm" aria-hidden="true"></i>
+                                <span>Compare</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sage hover:shadow-md">
+                <div class="relative shrink-0">
+                    <div class="relative overflow-hidden bg-surface-warm h-48 rounded-none">
+            <a href="/destinations/davao-crocodile-park-zoo-077ae9" class="relative z-[11] block h-full focus-visible:outline-offset-[-4px]">
+        <img src="crocodile-park.cards.webp" alt="Ponds and shaded enclosures in Davao Crocodile Park" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+            </a>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Davao%20Crocodile%20Park%20%26%20Zoo%20Riverfront%2C%20Diversion%20Road%2C%20Ma-a%2C%20Davao%20City%2C%20Davao%20Region%20Philippines" aria-haspopup="dialog" rel="noopener noreferrer" aria-label="View on map · Davao Crocodile Park &amp; Zoo" title="View on map" class="group/pin z-20 flex items-center justify-center text-evergreen focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-forest absolute left-3 top-3 min-h-11 gap-1.5 rounded-full bg-white/95 px-3 text-xs font-semibold shadow-sm hover:bg-white">
+        <svg aria-hidden="true" viewBox="0 0 32 40" fill="currentColor" class="relative shrink-0 text-forest h-5 w-4">
+        <path fill-rule="evenodd" d="M16 0a15 15 0 0 0-15 15c0 9 11 21 15 25 4-4 15-16 15-25A15 15 0 0 0 16 0Zm0 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"></path>
+    </svg>
+            <span class="relative inline-flex items-center gap-1 text-sm font-semibold group-hover/pin:underline">
+            View on map <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </span>
+    </a>
+    <p role="status" class="flex h-full items-center justify-center px-10 text-center text-xs text-ink-muted" style="display: none;">
+        Photo could not load.
+    </p>
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-ink/40 to-transparent"></div>
+        <div class="flex items-center gap-2 pointer-events-none absolute inset-x-2 top-1/2 z-20 -translate-y-1/2 justify-between">
+            <button type="button" aria-label="Previous photo" class="pointer-events-auto grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 bg-white/95 text-evergreen shadow-sm hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:ring-2 focus-visible:ring-evergreen">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+                <path d="M15 5l-7 7 7 7"></path>
+            </svg>
+        </button>
+            <button type="button" aria-label="Next photo" class="pointer-events-auto grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 bg-white/95 text-evergreen shadow-sm hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:ring-2 focus-visible:ring-evergreen">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+                <path d="M9 5l7 7-7 7"></path>
+            </svg>
+        </button>
+        <span class="sr-only" aria-live="polite" aria-atomic="true">1 / 2 · Ponds and shaded enclosures in Davao Crocodile Park</span>
+</div>
+        <div class="absolute bottom-2.5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5" role="group" aria-label="Photos">
+            <button type="button" class="grid size-6 place-items-center cursor-pointer" aria-label="Show photo 1" aria-pressed="true">
+                    <span class="h-1.5 rounded-full transition-all w-4 bg-terracotta"></span>
+                </button><button type="button" class="grid size-6 place-items-center cursor-pointer" aria-label="Show photo 2" aria-pressed="false">
+                    <span class="h-1.5 rounded-full transition-all w-1.5 bg-white/75 hover:bg-white"></span>
+                </button>
+        </div>
+    </div>
+                    <button type="button" aria-label="Save Davao Crocodile Park &amp; Zoo in this tab" class="lakbay-glass-pill absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-ink shadow-xs hover:text-forest cursor-pointer" aria-pressed="false">
+                        <i class="text-base ph ph-bookmark-simple" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="flex flex-1 flex-col justify-between gap-3 p-5">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+                            Entertainment &amp; recreation <span class="text-terracotta-ink">·</span> Davao City
+                        </p>
+                        <h2 class="mt-1.5 flex items-baseline justify-between gap-2 font-serif text-xl font-medium leading-snug text-evergreen">
+                            <a href="/destinations/davao-crocodile-park-zoo-077ae9" class="after:absolute after:inset-0 after:z-10 group-hover:text-forest focus:outline-none">
+                                Davao Crocodile Park &amp; Zoo
+                            </a>
+                            <i class="ph ph-arrow-up-right text-sm text-ink-muted opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-forest shrink-0" aria-hidden="true"></i>
+                        </h2>
+                        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted line-clamp-2">See how crocodiles are raised in captivity at this Davao wildlife park.</p>
+                    </div>
+                    <div class="space-y-2">
+                                                <a href="https://www.google.com/maps/search/?api=1&amp;query=Davao%20Crocodile%20Park%20%26%20Zoo%20Riverfront%2C%20Diversion%20Road%2C%20Ma-a%2C%20Davao%20City%2C%20Davao%20Region%20Philippines" rel="noopener noreferrer" class="relative z-20 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-forest hover:underline focus-visible:underline">
+    <i class="ph ph-chats-circle text-lg" aria-hidden="true"></i>
+    Find reviews on Google Maps
+    <span class="sr-only"> · Davao Crocodile Park &amp; Zoo · Opens in a new tab</span>
+    <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+</a>
+                        <div class="relative z-20 flex items-center justify-between gap-3 border-t border-border-subtle/70 pt-3">
+                            <div class="min-w-0">
+                                <span class="block text-sm font-semibold text-ink">Est. ₱450 per person</span>
+                                                            </div>
+                            <button type="button" class="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer border-border-subtle bg-canvas text-ink-muted hover:border-border-strong hover:text-ink">
+                                <i class="ph ph-scales text-sm" aria-hidden="true"></i>
+                                <span>Compare</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sage hover:shadow-md">
+                <div class="relative shrink-0">
+                    <div class="relative overflow-hidden bg-surface-warm h-48 rounded-none">
+            <a href="/destinations/hagimit-falls-17dc88" class="relative z-[11] block h-full focus-visible:outline-offset-[-4px]">
+        <img src="hagimit-falls-1.cards.webp" alt="Cascading waterfalls at Hagimit Falls, Samal Island" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+            </a>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=7.0666419%2C125.7230055" aria-haspopup="dialog" rel="noopener noreferrer" aria-label="View on map · Hagimit Falls" title="View on map" class="group/pin z-20 flex items-center justify-center text-evergreen focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-forest absolute left-3 top-3 min-h-11 gap-1.5 rounded-full bg-white/95 px-3 text-xs font-semibold shadow-sm hover:bg-white">
+        <svg aria-hidden="true" viewBox="0 0 32 40" fill="currentColor" class="relative shrink-0 text-forest h-5 w-4">
+        <path fill-rule="evenodd" d="M16 0a15 15 0 0 0-15 15c0 9 11 21 15 25 4-4 15-16 15-25A15 15 0 0 0 16 0Zm0 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"></path>
+    </svg>
+            <span class="relative inline-flex items-center gap-1 text-sm font-semibold group-hover/pin:underline">
+            View on map <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </span>
+    </a>
+    <p role="status" class="flex h-full items-center justify-center px-10 text-center text-xs text-ink-muted" style="display: none;">
+        Photo could not load.
+    </p>
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-ink/40 to-transparent"></div>
+        <div class="flex items-center gap-2 pointer-events-none absolute inset-x-2 top-1/2 z-20 -translate-y-1/2 justify-between">
+            <button type="button" aria-label="Previous photo" class="pointer-events-auto grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 bg-white/95 text-evergreen shadow-sm hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:ring-2 focus-visible:ring-evergreen">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+                <path d="M15 5l-7 7 7 7"></path>
+            </svg>
+        </button>
+            <button type="button" aria-label="Next photo" class="pointer-events-auto grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-ink/20 bg-white/95 text-evergreen shadow-sm hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:ring-2 focus-visible:ring-evergreen">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+                <path d="M9 5l7 7-7 7"></path>
+            </svg>
+        </button>
+        <span class="sr-only" aria-live="polite" aria-atomic="true">1 / 3 · Cascading waterfalls at Hagimit Falls, Samal Island</span>
+</div>
+        <div class="absolute bottom-2.5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5" role="group" aria-label="Photos">
+            <button type="button" class="grid size-6 place-items-center cursor-pointer" aria-label="Show photo 1" aria-pressed="true">
+                    <span class="h-1.5 rounded-full transition-all w-4 bg-terracotta"></span>
+                </button><button type="button" class="grid size-6 place-items-center cursor-pointer" aria-label="Show photo 2" aria-pressed="false">
+                    <span class="h-1.5 rounded-full transition-all w-1.5 bg-white/75 hover:bg-white"></span>
+                </button><button type="button" class="grid size-6 place-items-center cursor-pointer" aria-label="Show photo 3" aria-pressed="false">
+                    <span class="h-1.5 rounded-full transition-all w-1.5 bg-white/75 hover:bg-white"></span>
+                </button>
+        </div>
+    </div>
+                    <button type="button" aria-label="Save Hagimit Falls in this tab" class="lakbay-glass-pill absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-ink shadow-xs hover:text-forest cursor-pointer" aria-pressed="false">
+                        <i class="text-base ph ph-bookmark-simple" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="flex flex-1 flex-col justify-between gap-3 p-5">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+                            Nature &amp; adventure <span class="text-terracotta-ink">·</span> Island Garden City of Samal
+                        </p>
+                        <h2 class="mt-1.5 flex items-baseline justify-between gap-2 font-serif text-xl font-medium leading-snug text-evergreen">
+                            <a href="/destinations/hagimit-falls-17dc88" class="after:absolute after:inset-0 after:z-10 group-hover:text-forest focus:outline-none">
+                                Hagimit Falls
+                            </a>
+                            <i class="ph ph-arrow-up-right text-sm text-ink-muted opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-forest shrink-0" aria-hidden="true"></i>
+                        </h2>
+                        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted line-clamp-2">Water spills over several rock ledges into pools shaded by tropical trees.</p>
+                    </div>
+                    <div class="space-y-2">
+                                                <a href="https://www.google.com/maps/search/?api=1&amp;query=Hagimit%20Falls%20Brgy.%20Cawag%2C%20Pe%C3%B1aplata%20District%2C%20Island%20Garden%20City%20of%20Samal%2C%20Davao%20Region%20Philippines" rel="noopener noreferrer" class="relative z-20 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-forest hover:underline focus-visible:underline">
+    <i class="ph ph-chats-circle text-lg" aria-hidden="true"></i>
+    Find reviews on Google Maps
+    <span class="sr-only"> · Hagimit Falls · Opens in a new tab</span>
+    <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+</a>
+                        <div class="relative z-20 flex items-center justify-between gap-3 border-t border-border-subtle/70 pt-3">
+                            <div class="min-w-0">
+                                <span class="block text-sm font-semibold text-ink">Est. ₱150 per person</span>
+                                                            </div>
+                            <button type="button" class="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer border-border-subtle bg-canvas text-ink-muted hover:border-border-strong hover:text-ink">
+                                <i class="ph ph-scales text-sm" aria-hidden="true"></i>
+                                <span>Compare</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sage hover:shadow-md">
+                <div class="relative shrink-0">
+                    <div class="relative overflow-hidden h-48 rounded-none">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=6.9939226%2C125.7278861" aria-haspopup="dialog" rel="noopener noreferrer" aria-label="View on map · Hof Gorei Beach Resort" title="View on map" class="group/pin z-20 flex items-center justify-center text-evergreen focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-forest relative h-full w-full flex-col gap-2 overflow-hidden bg-forest-soft hover:bg-surface-warm">
+            <div aria-hidden="true" class="pointer-events-none select-none overflow-hidden absolute inset-0">
+            <svg class="absolute right-0 top-0 h-full w-[320px] opacity-[0.13] text-sage" viewBox="0 0 320 120" fill="none" preserveAspectRatio="none">
+            <path d="M40 110C110 90 155 40 230 35C275 32 300 18 320 10" stroke="currentColor" stroke-width="1.1"></path>
+            <path d="M85 120C145 98 190 62 255 58C290 56 308 42 325 32" stroke="#B97550" stroke-width="1" stroke-dasharray="3 4"></path>
+        </svg>
+    </div>
+        <svg aria-hidden="true" viewBox="0 0 32 40" fill="currentColor" class="relative shrink-0 text-forest h-12 w-10">
+        <path fill-rule="evenodd" d="M16 0a15 15 0 0 0-15 15c0 9 11 21 15 25 4-4 15-16 15-25A15 15 0 0 0 16 0Zm0 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"></path>
+    </svg>
+            <span class="relative inline-flex items-center gap-1 text-sm font-semibold group-hover/pin:underline">
+            View on map <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+        </span>
+    </a>
+    </div>
+                    <button type="button" aria-label="Save Hof Gorei Beach Resort in this tab" class="lakbay-glass-pill absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-ink shadow-xs hover:text-forest cursor-pointer" aria-pressed="false">
+                        <i class="text-base ph ph-bookmark-simple" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="flex flex-1 flex-col justify-between gap-3 p-5">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+                            Beaches &amp; resorts <span class="text-terracotta-ink">·</span> Island Garden City of Samal
+                        </p>
+                        <h2 class="mt-1.5 flex items-baseline justify-between gap-2 font-serif text-xl font-medium leading-snug text-evergreen">
+                            <a href="/destinations/hof-gorei-beach-resort-6b2e63" class="after:absolute after:inset-0 after:z-10 group-hover:text-forest focus:outline-none">
+                                Hof Gorei Beach Resort
+                            </a>
+                            <i class="ph ph-arrow-up-right text-sm text-ink-muted opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:text-forest shrink-0" aria-hidden="true"></i>
+                        </h2>
+                        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted line-clamp-2">Choose a chalet, hut or bungalow for a beachfront stay.</p>
+                    </div>
+                    <div class="space-y-2">
+                                                <a href="https://www.google.com/maps/search/?api=1&amp;query=Hof%20Gorei%20Beach%20Resort%20Adecor%2C%20Kaputian%2C%20Samal%2C%20Davao%20del%20Norte%2C%20Philippines%20Island%20Garden%20City%20of%20Samal%20Philippines" rel="noopener noreferrer" class="relative z-20 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-forest hover:underline focus-visible:underline">
+    <i class="ph ph-chats-circle text-lg" aria-hidden="true"></i>
+    Find reviews on Google Maps
+    <span class="sr-only"> · Hof Gorei Beach Resort · Opens in a new tab</span>
+    <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+</a>
+                        <div class="relative z-20 flex items-center justify-between gap-3 border-t border-border-subtle/70 pt-3">
+                            <div class="min-w-0">
+                                <span class="block text-sm font-semibold text-ink">Est. ₱5,500 per night</span>
+                                                            </div>
+                            <button type="button" class="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer border-border-subtle bg-canvas text-ink-muted hover:border-border-strong hover:text-ink">
+                                <i class="ph ph-scales text-sm" aria-hidden="true"></i>
+                                <span>Compare</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            </div>
+    <div class="mt-8">
+        
+    </div>
+        </div>
+    </div>
+    <div class="composer-shadow fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-lg items-center justify-between gap-4 rounded-lg border border-border-strong bg-surface px-4 py-3" role="region" aria-label="Destination comparison dock" style="display: none;">
+        <div class="text-sm">
+            <strong>0</strong>
+            <span class="text-ink-muted">of 3 selected for comparison</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <button type="button" class="text-xs font-medium text-ink-muted hover:text-ink cursor-pointer">Clear</button>
+            <a class="inline-flex min-h-9 items-center rounded-md bg-forest px-3.5 text-xs font-semibold text-white hover:bg-forest-hover" href="/compare?items=">
+                Compare now
+            </a>
+        </div>
+    </div>
+</div>
+    </main>
+    <footer class="relative mt-16 overflow-hidden bg-evergreen py-12 text-xs text-canvas/85">
+        <div aria-hidden="true" class="pointer-events-none select-none overflow-hidden absolute inset-0">
+            <svg class="absolute inset-0 h-full w-full opacity-[0.14] text-sage" viewBox="0 0 1280 220" fill="none" preserveAspectRatio="none">
+            <path d="M0 175C220 135 360 195 580 155C790 117 980 175 1280 120" stroke="currentColor" stroke-width="1.2"></path>
+            <path d="M0 195C260 155 410 215 650 178C860 145 1040 198 1280 148" stroke="#B97550" stroke-width="1.1" stroke-dasharray="5 6"></path>
+        </svg>
+    </div>
+        <div class="lakbay-container relative z-10 space-y-8">
+            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="space-y-3">
+                    <img src="lakbaylink-logo-white.png" alt="LakbayLink" class="h-6 sm:h-9 w-auto object-contain select-none">
+                    <p class="max-w-xs leading-relaxed text-canvas/80">Discover places that match your interests, budget, and way of traveling.</p>
+                </div>
+                <div>
+                    <h2 class="mb-3 font-semibold uppercase tracking-wider text-[11px] text-canvas/70">Discover</h2>
+                    <ul class="space-y-2 text-canvas/90">
+                        <li><a href="/explore" class="hover:text-white hover:underline">Discover all</a></li>
+                        <li><a href="/explore?cat=dining" class="hover:text-white hover:underline">Restaurants &amp; dining</a></li>
+                        <li><a href="/explore?cat=cafes" class="hover:text-white hover:underline">Cafés &amp; coffee shops</a></li>
+                        <li><a href="/explore?cat=beaches" class="hover:text-white hover:underline">Beaches &amp; islands</a></li>
+                        <li><a href="/explore?cat=hotels" class="hover:text-white hover:underline">Hotels &amp; accommodations</a></li>
+                        <li><a href="/explore?cat=nature" class="hover:text-white hover:underline">Nature &amp; adventure</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="mb-3 font-semibold uppercase tracking-wider text-[11px] text-canvas/70">Plan your trip</h2>
+                    <ul class="space-y-2 text-canvas/90">
+                        <li><a href="/my-trips" class="hover:text-white hover:underline">My trips</a></li>
+                                                                                <li><a href="/saved" class="hover:text-white hover:underline">Saved places</a></li>
+                                                <li><a href="/compare" class="hover:text-white hover:underline">Compare destinations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="mb-3 font-semibold uppercase tracking-wider text-[11px] text-canvas/70">Information</h2>
+                    <ul class="space-y-2 text-canvas/90">
+                        <li><a href="/about" class="hover:text-white hover:underline">About LakbayLink</a></li>
+                        <li><a href="/how-recommendations-work" class="hover:text-white hover:underline">How recommendations work</a></li>
+                        <li><a href="/information-verification" class="hover:text-white hover:underline">How we check details</a></li>
+                        <li><a href="/privacy" class="hover:text-white hover:underline">Privacy policy</a></li>
+                        <li><a href="/terms" class="hover:text-white hover:underline">Terms of use</a></li>
+                        <li><a href="#photo-credits" class="hover:underline">Photo credits and licenses</a></li>
+                        <li><a href="/report-issue" class="hover:text-white hover:underline">Report incorrect information</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex flex-col gap-2 border-t border-white/15 pt-5 text-[11px] text-canvas/75 sm:flex-row sm:items-center sm:justify-between">
+                <p>Prices, operating hours, and availability may change. Confirm important details directly with the establishment before your visit.</p>
+                <p class="shrink-0 text-canvas/65">Interface: English · Search: EN / Filipino / Bisaya</p>
+            </div>
+        </div>
+    </footer>
+            <dialog aria-label="Map view" id="destination-map" class="m-auto h-dvh max-h-dvh w-full max-w-none overflow-hidden bg-surface text-ink backdrop:bg-ink/50 sm:h-[92dvh] sm:max-w-[min(94vw,74rem)] sm:rounded-2xl">
+    <div class="flex h-full min-h-0 flex-col">
+        <div class="flex flex-wrap items-center gap-2 border-b border-border-subtle p-2 sm:p-3">
+            <button type="button" class="map-action" aria-label="Back to LakbayLink">
+                <i class="ph ph-arrow-left" aria-hidden="true"></i><span>Back to LakbayLink</span>
+            </button>
+            <select class="map-action min-w-0 flex-1 sm:max-w-60" aria-label="All categories">
+                <option value="">All categories</option>
+            </select>
+            <select aria-label="Destinations" class="map-action min-w-0 grow basis-full sm:basis-56">
+                <option value="" disabled="" selected="selected">Select a place</option>
+            </select>
+        </div>
+        <div class="grid min-h-0 grow overflow-y-auto grid-rows-[minmax(9rem,40%)_1fr] lg:grid-cols-[1fr_25rem] lg:grid-rows-1">
+            <section class="relative isolate flex min-w-0 flex-col bg-forest-soft" aria-label="Map view">
+                <div class="relative min-h-0 grow">
+                    <div role="region" class="absolute inset-0 z-0" aria-label="Map view"></div>
+                    <p role="status" class="absolute inset-0 flex items-center justify-center bg-forest-soft p-5 text-center text-sm text-forest">None of these results have coordinates yet. Check the list for addresses.</p>
+                </div>
+                <div class="flex flex-wrap gap-1 bg-surface p-1 text-xs" style="display: none;">
+                    <button type="button" class="map-action grow">
+                        <i class="ph ph-crosshair" aria-hidden="true"></i>Recenter map
+                    </button>
+                    <button type="button" class="map-action grow" aria-controls="place-panel" aria-expanded="true">
+                        <i class="ph ph-caret-down" aria-hidden="true"></i>
+                        <span>Hide details</span>
+                    </button>
+                </div>
+            </section>
+            <section class="min-h-0 overflow-y-auto overscroll-contain border-t border-border-subtle p-4 lg:border-t-0 lg:border-l" id="place-panel" aria-label="Destinations" tabindex="0"></section></div></div></dialog>
+<script src="places.js"></script><script src="../browse.js"></script></body></html>

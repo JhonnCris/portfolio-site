@@ -1,0 +1,314 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments - WeDumbell</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/workspace.css">
+</head>
+<body class="admin-body">
+<div class="admin-shell">
+    <aside class="admin-sidebar">
+        <div class="sidebar-top">
+            <div class="sidebar-brand-row">
+                <a href="/admin/dashboard" class="brand-block">
+    <div class="brand-logo">
+        <img src="images/logo.png" alt="GymSystem logo" class="brand-logo-img">
+    </div>
+    <div>
+        <div class="brand-title">WeDumbell</div>
+        <div class="brand-sub">Admin Portal</div>
+    </div>
+</a>
+                <button id="adminSidebarToggle" type="button" class="sidebar-toggle-btn" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">
+                    <span class="sidebar-toggle-icon" aria-hidden="true">
+                        <svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#menu"></use></svg>
+                    </span>
+                </button>
+            </div>
+            <nav class="sidebar-nav" aria-label="Administration">
+                                                                                                <h2 class="nav-category">Overview</h2>
+                                                    <a class="nav-link " href="/admin/dashboard" aria-label="Dashboard">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#dashboard"></use></svg>
+</span>
+                                <span>Dashboard</span>
+                            </a>
+                                                                                                                            <h2 class="nav-category">Members &amp; services</h2>
+                                                    <a class="nav-link " href="/admin/leads" aria-label="Leads">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#leads"></use></svg>
+</span>
+                                <span>Leads</span>
+                            </a>
+                                                    <a class="nav-link " href="/admin/customers" aria-label="Customer history">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#history"></use></svg>
+</span>
+                                <span>Customer history</span>
+                            </a>
+                                                    <a class="nav-link " href="/admin/customer-service-requests" aria-label="Customer service">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#support"></use></svg>
+</span>
+                                <span>Customer service</span>
+                            </a>
+                                                    <a class="nav-link " href="/admin/retention" aria-label="Member retention">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#retention"></use></svg>
+</span>
+                                <span>Member retention</span>
+                            </a>
+                                                    <a class="nav-link " href="/admin/reminders" aria-label="Reminders">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#notifications"></use></svg>
+</span>
+                                <span>Reminders</span>
+                            </a>
+                                                                                                                            <h2 class="nav-category">Gym operations</h2>
+                                                    <a class="nav-link " href="/admin/attendance" aria-label="Attendance">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#attendance"></use></svg>
+</span>
+                                <span>Attendance</span>
+                            </a>
+                                                    <a class="nav-link " href="/admin/classes" aria-label="Classes">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#classes"></use></svg>
+</span>
+                                <span>Classes</span>
+                            </a>
+                                                    <a class="nav-link " href="/admin/personal-training" aria-label="Personal training">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#training"></use></svg>
+</span>
+                                <span>Personal training</span>
+                            </a>
+                                                    <a class="nav-link " href="/admin/staff-operations" aria-label="Staff operations">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#staff"></use></svg>
+</span>
+                                <span>Staff operations</span>
+                            </a>
+                                                                                                                            <h2 class="nav-category">Finance</h2>
+                                                    <a class="nav-link " href="/admin/finance" aria-label="Finance overview">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#revenue"></use></svg>
+</span>
+                                <span>Finance overview</span>
+                            </a>
+                                                    <a class="nav-link active" href="/admin/payments" aria-label="Payments" aria-current="page">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#payments"></use></svg>
+</span>
+                                <span>Payments</span>
+                            </a>
+                                                    <a class="nav-link " href="/admin/expenses" aria-label="Expenses">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#expenses"></use></svg>
+</span>
+                                <span>Expenses</span>
+                            </a>
+                                                                                                                            <h2 class="nav-category">Equipment &amp; stock</h2>
+                                                    <a class="nav-link " href="/admin/equipment" aria-label="Equipment">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#equipment"></use></svg>
+</span>
+                                <span>Equipment</span>
+                            </a>
+                                                    <a class="nav-link " href="/admin/equipment/maintenance" aria-label="Maintenance">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#maintenance"></use></svg>
+</span>
+                                <span>Maintenance</span>
+                            </a>
+                                                    <a class="nav-link " href="/admin/inventory" aria-label="Inventory">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#inventory"></use></svg>
+</span>
+                                <span>Inventory</span>
+                            </a>
+                                                    <a class="nav-link " href="/admin/purchase-orders" aria-label="Purchase orders">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#orders"></use></svg>
+</span>
+                                <span>Purchase orders</span>
+                            </a>
+                                                                                                                            <h2 class="nav-category">Reporting</h2>
+                                                    <a class="nav-link " href="/admin/reports" aria-label="Reports">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#reports"></use></svg>
+</span>
+                                <span>Reports</span>
+                            </a>
+                                                    <a class="nav-link " href="/admin/business-report" aria-label="Business report">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#business"></use></svg>
+</span>
+                                <span>Business report</span>
+                            </a>
+                                                    <a class="nav-link " href="/admin/exports" aria-label="Report exports">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#export"></use></svg>
+</span>
+                                <span>Report exports</span>
+                            </a>
+                                                                                                                            <h2 class="nav-category">Administration</h2>
+                                                    <a class="nav-link " href="/admin/users" aria-label="User management">
+                                <span class="nav-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#users"></use></svg>
+</span>
+                                <span>User management</span>
+                            </a>
+                                                                        </nav>
+        </div>
+        <div class="sidebar-bottom">
+            
+        </div>
+    </aside>
+    <main class="admin-content">
+        <div class="admin-toolbar">
+            <div class="toolbar-actions">
+                                            </div>
+            <details class="gym-bell" style="max-width:100%;overflow-wrap:anywhere">
+<summary><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#notifications"></use></svg>
+ <span>Notifications</span> <span class="unread-count">0 unread</span></summary>
+<section style="background:white;color:var(--ds-ink);padding:14px;border-radius:12px;max-width:30rem">
+<p>You’re all caught up.</p><a href="/inbox" style="color:var(--ds-brand);text-decoration:underline">All notifications and preferences</a>
+</section></details>
+        </div>
+            <div class="page-header">
+        <div>
+            <h1 class="page-title">Revenue management</h1>
+            <p class="page-subtitle">Check the actual merchant record or cash collected before approving.</p>
+        </div>
+    </div>
+            <a class="btn primary" href="/admin/payments/cash">Record cash</a>                    <div class="summary-grid">
+        <div class="summary-card">
+            <p class="summary-title">Total Revenue</p>
+            <p class="summary-value" id="statTotalRevenue">PHP 0.00</p>
+            <small>Settled receipts less completed refunds</small>
+        </div>
+        <div class="summary-card">
+            <p class="summary-title">Pending payments</p>
+            <p class="summary-value" id="statPendingCount">0</p>
+            <small id="statPendingTotal">PHP 0.00 in total</small>
+        </div>
+        <div class="summary-card">
+            <p class="summary-title">Failed transaction</p>
+            <p class="summary-value" id="statFailedCount">0</p>
+            <small>failed payments</small>
+        </div>
+    </div>
+    <div class="toolbar" aria-label="Payment filters">
+        <div class="search-field">
+            <span class="field-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#search"></use></svg>
+</span>
+            <input class="input" id="paymentSearch" aria-label="Search payments" type="text" placeholder="Search by member name, member ID, payment ID, email, or method...">
+        </div>
+        <select class="select" id="paymentStatusFilter" aria-label="Filter by payment status">
+            <option value="All">All status</option>
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+            <option value="Failed">Failed</option>
+        </select>
+        <select class="select" id="paymentMethodFilter" aria-label="Filter by payment method"><option value="All">All methods</option></select>
+    </div>
+    <div class="table-wrap" aria-busy="false" id="paymentsTableRegion">
+        <table class="user-table record-table">
+            <thead>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>Transaction ID</th>
+                    <th>Member</th>
+                    <th>Requested Plan</th>
+                    <th>Amount</th>
+                    <th>Type</th>
+                    <th>Method</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="paymentsTbody"><tr><td colspan="10">No payments found.</td></tr></tbody>
+        </table>
+    </div>
+    <div class="pagination">
+        <span id="paymentsPageInfo" role="status" aria-atomic="true">Showing 0 to 0 of 0 payments</span>
+        <div>
+            <button class="btn" id="paymentsPrevBtn" disabled="">Previous</button>
+            <button class="btn" id="paymentsNextBtn" disabled="">Next</button>
+        </div>
+    </div>
+    <div class="toast" id="paymentsToast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="modal-backdrop" id="paymentDetailsModal" hidden="">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="paymentDetailsTitle">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title" id="paymentDetailsTitle">Payment details</h2>
+                    <p class="confirm-copy">Review the payment request and proof information before approving or rejecting.</p>
+                </div>
+                <button type="button" class="modal-close-btn" id="paymentDetailsClose" aria-label="Close details modal">×</button>
+            </div>
+            <div class="detail-layout" id="paymentDetailsContent">
+                <section class="detail-card">
+                    <h3>Payment summary</h3>
+                    <div class="detail-row">
+                        <span>Payment ID</span>
+                        <strong id="detailPaymentId"></strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Transaction ID</span>
+                        <strong id="detailTransactionId"></strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Requested plan</span>
+                        <strong id="detailPlan"></strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Amount</span>
+                        <strong id="detailAmount"></strong>
+                    </div>
+                </section>
+                <section class="detail-card">
+                    <h3>Member details</h3>
+                    <div class="detail-row">
+                        <span>Member</span>
+                        <strong id="detailMember"></strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Payment method</span>
+                        <strong id="detailMethod"></strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Status</span>
+                        <strong id="detailStatus"></strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Date</span>
+                        <strong id="detailDate"></strong>
+                    </div>
+                </section>
+                <section class="detail-card" id="detailVerificationCard">
+                    <h3>Verification info</h3>
+                    <div class="detail-row">
+                        <span>Reference number</span>
+                        <strong id="detailReference"></strong>
+                    </div>
+                    <div class="detail-row" id="detailGcashWrapper" style="display:none;">
+                        <span>Sender mobile</span>
+                        <strong id="detailGcash"></strong>
+                    </div>
+                    <div class="detail-row" id="detailProofWrapper" style="display:none;">
+                        <span>Proof image</span>
+                        <strong id="detailProof"></strong>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    </main>
+</div>
+<div class="notification-panel" id="adminNotificationPanel" hidden="">
+    <div class="notification-panel-head">
+        <div>
+            <strong>Admin Notifications</strong>
+            <p>Recent account and system actions</p>
+        </div>
+        <button type="button" class="panel-clear-btn" id="adminNotificationClear">Clear all</button>
+    </div>
+    <div class="notification-list" id="adminNotificationList">
+        <div class="notification-empty">No notifications yet.</div>
+    </div>
+</div>
+<div class="modal-backdrop confirm-backdrop" id="adminConfirmModal">
+    <div class="modal-card confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="adminConfirmTitle" aria-describedby="adminConfirmMessage">
+        <h2 class="modal-title" id="adminConfirmTitle">Please Confirm</h2>
+        <p class="confirm-copy" id="adminConfirmMessage">Are you sure you want to continue?</p>
+        <div class="modal-actions">
+            <button type="button" class="btn" id="adminConfirmCancel">Cancel</button>
+            <button type="button" class="btn primary" id="adminConfirmAccept">Confirm</button>
+        </div>
+    </div>
+</div>
+<script src="local.js"></script><script src="portal-accessibility.js"></script><script src="payments.js"></script></body></html>
