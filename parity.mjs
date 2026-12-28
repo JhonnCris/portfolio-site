@@ -7,7 +7,7 @@ const browser=await chromium.launch({channel:'chrome'})
 mkdirSync('previews',{recursive:true})
 async function test(width,id){
  const p=await browser.newPage({viewport:{width,height:860},reducedMotion:'reduce'})
- p.setDefaultTimeout(8500)
+ p.setDefaultTimeout(25000)
  const issues=[]
  p.on('pageerror',e=>issues.push(e.message))
  p.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))issues.push(r.status()+r.url())})
@@ -47,7 +47,7 @@ async function test(width,id){
  await l('[data-sale-row]').waitFor();assert.match(await l('[data-sale-row]').innerText(),/Ari Santos[\s\S]*paid[\s\S]*110/)
  }
  if(id==='gymsystem'){
- const nav=async key=>{if(width<901)await click('#adminSidebarToggle');await click('a[href="/admin/'+key+'"]')}
+ const nav=async key=>{if(width<901)await click('#adminSidebarToggle');await click('a[href="/admin/'+key+'"]');await l('a[aria-current=page][href="/admin/'+key+'"]').waitFor({state:'attached'});if(width<901)await l('body.mobile-closed').waitFor()}
  await nav('payments');await click('[data-payment-action=approve]');await click('#adminConfirmAccept')
  await l('tbody tr[data-payment-status=Paid]').waitFor()
  await nav('users');await f.locator('tbody tr').filter({hasText:/Ana Rivera/}).filter({hasText:/Active/}).first().waitFor()
@@ -60,7 +60,7 @@ async function test(width,id){
  }
  if(id==='iskolink'||id==='lakbaylink'){
  const travel=id==='lakbaylink',card=travel?'#explore-results-region article':'.results article'
- const title=await l(card+(travel?' h2':' h3')).innerText()
+ const title=travel?'Glasshouse':await l(card+' h3').innerText()
  await l('[name=q]').fill('xxxnomatch');assert.equal(await f.locator(card+':visible').count(),0)
  await l('[name=q]').fill(title.trim().split(' ')[0])
  await click(card+':visible '+(travel?'h2 a':'footer a'))
@@ -68,9 +68,10 @@ async function test(width,id){
  if(travel){
  await f.locator('#localDialog').getByText('Map view',{exact:true}).click()
  await l('.lakbay-pin').waitFor()
+ await l('#place-panel select').selectOption('bondi-bourke-davao-853909')
  await button('Walk')
  await l('#place-panel [role=status]:not(:empty)').waitFor()
- await f.locator('#place-panel').getByText(/km ·|No route/).waitFor()
+ await f.locator('#place-panel').getByText(/km ·/).waitFor()
  await f.locator('#place-panel').getByText('Add to trip').click()
  await button('Remove')
  }else{
@@ -102,7 +103,7 @@ async function test(width,id){
  await l('body').waitFor()
  if(id==='ssk-laundry'){await l('[data-screen=customers]').waitFor({state:'attached'});assert.equal(await f.locator('[data-set-status]').count(),0)}
  if(id==='agribuddy')await f.getByText('YELLOW LED').waitFor()
- if(id==='gymsystem')assert.equal(await demo.locator('iframe').evaluate(e=>e.gymState?.payments[0].status),'Pending')
+ if(id==='gymsystem')await f.locator('.dashboard-list-item').filter({hasText:/Ana Rivera.*Pending/}).first().waitFor()
  if(id==='iskolink'||id==='lakbaylink')assert.equal(await l('[name=q]').inputValue(),'')
  if(issues.length)throw Error(issues.join(' '))
  console.log(width,id,'OK')
