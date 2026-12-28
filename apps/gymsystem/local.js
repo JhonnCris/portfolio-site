@@ -5,7 +5,7 @@ const today=day(new Date())
 const state=window.frameElement?.gymState||{
  users:[{id:1,full_name:'Front Desk',email:'desk@example.invalid',role:'Admin',status:'Active'},
  {id:2,full_name:'Ana Rivera',email:'ana@example.invalid',role:'Member',status:'Inactive'}],
- payments:[{payment_id:1,transaction_id:'GYM-0001',member:'Ana Rivera',amount:'1500.00',type:'Membership',payment_method:'Cash',status:'Pending',date:today,requested_membership_type:'Basic',can_approve:true}],
+ payments:[{payment_id:1,transaction_id:'GYM-0001',member:'Ana Rivera',amount:'1500.00',type:'Membership',payment_method:'Cash',status:'Pending',createdAt:Date.now(),date:today,requested_membership_type:'Basic',can_approve:true}],
  products:[],movements:[],nextId:3
 }
 if(window.frameElement)window.frameElement.gymState=state
@@ -92,7 +92,19 @@ if($('.dashboard-split')){
  values[2].textContent=payment.status==='Paid'?'PHP 1,500.00':'PHP 0.00'
  values.forEach(v=>v.parentElement.querySelector('small')?.remove())
  $('.quick-action-card strong').textContent=+payment.can_approve
- $('.dashboard-list-item').textContent=payment.member+' · Basic · PHP 1,500.00 · '+payment.status
+ const item=$('.dashboard-list-item')
+ const details=document.createElement('div'),meta=document.createElement('div')
+ meta.className='dashboard-list-meta'
+ function field(parent,tag,value){
+  const node=document.createElement(tag)
+  node.textContent=value
+  parent.append(node)
+ }
+ field(details,'strong',payment.member)
+ field(details,'p',payment.payment_method+' | '+payment.status)
+ field(meta,'strong','PHP '+Number(payment.amount).toLocaleString('en-PH',{minimumFractionDigits:2}))
+ field(meta,'span',new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Manila',month:'short',day:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(payment.createdAt))
+ item.replaceChildren(details,meta)
 }
 function inventory(){
  const select=$('[name=product_id]')

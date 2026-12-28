@@ -137,6 +137,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--gulf);outline:none;bo
 #map .leaflet-pin-wrap{display:grid;place-items:center}
 #map .pin,#map .marker-cluster div{border:2px solid var(--card);background:var(--gulf);color:var(--card);box-shadow:0 2px 5px var(--pin-shadow);font:700 14px var(--font-body);display:grid;place-items:center;min-width:36px;height:36px;padding:0 8px}
 #map .pin.unpriced{padding:0}
+#map .pin:not(.unpriced):has(svg){display:flex;gap:3px}
+.thumb svg,.gallery .ph svg{width:32px;height:32px;color:var(--gulf)}
 #map .pin.full{background:var(--muted)}
 #map .marker-cluster{background:var(--mist)}
 #map .marker-cluster div{margin:2px;border-radius:50%}

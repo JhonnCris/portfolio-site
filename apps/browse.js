@@ -62,6 +62,19 @@ function library(items,title){
  for(const x of items)element(modal,'button',x.title+(tracker.has(x)?' · '+tracker.get(x).status:''),()=>details(x))
 }
 const days=[trip]
+function addToTrip(x){
+ if(days.length===1){
+  if(!days[0].includes(x)&&days[0].length<30)days[0].push(x)
+  else if(!days[0].includes(x))return say('Day 1 is full. Add another day in My trips.')
+  return showTrip()
+ }
+ openPanel('Add '+x.title+' to a day')
+ days.forEach((items,i)=>{
+  const present=items.includes(x)
+  const choice=element(modal,'button','Day '+(i+1)+(present?' · Already added':items.length>=30?' · Full':''),()=>{items.push(x);showTrip()})
+  choice.disabled=present||items.length>=30
+ })
+}
 function showTrip(){
  openPanel('My trips')
  modal.className='itinerary'
@@ -88,6 +101,7 @@ function showTrip(){
    }
    element(row,'button','Remove',()=>{items.splice(i,1);showTrip()})
   })
+  if(items.length>=30){element(day,'p','30 stops · Day full');return}
   const pick=element(day,'select','')
   pick.setAttribute('aria-label','Add destination to day '+(index+1))
   pick.add(new Option('Add destination…',''))
@@ -95,14 +109,14 @@ function showTrip(){
   pick.onchange=()=>{if(pick.value){items.push(entries.find(x=>x.slug===pick.value));showTrip()}}
   const form=element(day,'form','')
   const title=element(form,'input',''),price=element(form,'input','')
-  title.placeholder='Custom stop';title.required=true;title.maxLength=150
-  price.placeholder='Cost (PHP)';price.type='number';price.step='.01';price.min=0
+  title.placeholder='Custom stop';title.required=true;title.maxLength=160
+  price.placeholder='Cost (PHP)';price.type='number';price.step='.01';price.min=0;price.max=10000000
   for(const input of [title,price])input.setAttribute('aria-label',input.placeholder)
   element(form,'button','Add stop').type='submit'
   form.onsubmit=e=>{e.preventDefault();if(!title.value.trim())return say('Enter a stop name.');items.push({title:title.value.trim(),price:Number(price.value)});showTrip()}
  })
  total.textContent='Estimated cost · ₱'+cost.toLocaleString('en-PH',{maximumFractionDigits:2})+' excluding unpriced stops'
- element(modal,'button','Add day',()=>{days.push([]);showTrip();modal.scrollTop=modal.scrollHeight})
+ if(days.length<30)element(modal,'button','Add day',()=>{days.push([]);showTrip();modal.scrollTop=modal.scrollHeight})
 }
 const states=['Interested','Preparing requirements','Submitted','Under review','Accepted','Rejected','Withdrawn']
 function planner(){
@@ -170,7 +184,7 @@ function details(x){
  actions.className='detail-actions'
  element(actions,'button',saved.has(x)?'Remove from saved':'Save',()=>{bookmark(x);details(x)})
  if(travel){
- element(actions,'button','Add to trip',()=>{if(!days[0].includes(x))days[0].push(x);showTrip()})
+ element(actions,'button','Add to trip',()=>addToTrip(x))
  element(actions,'button','Map view',()=>{modal.close();openMap(x)})
  }else element(actions,'button','Track application',()=>track(x))
  for(const [heading,items] of Object.entries(x.sections)){
@@ -185,12 +199,13 @@ query.setAttribute('list','suggestions')
 entries.forEach(x=>suggestions.append(new Option(x.title)))
 let visible=entries
 function search(){
- const terms=query.value.toLowerCase().trim().split(/\s+/)
+ const phrase=query.value.toLowerCase().trim()
+ const terms=phrase.split(/\s+/)
  const group={}
  all('input[type=checkbox]:checked').forEach(c=>(group[c.name]??=[]).push(c.parentElement.textContent.trim().toLowerCase()))
  visible=entries.filter(x=>{
  const text=x.searchable
- if(!terms.every(t=>text.includes(t)))return false
+ if(travel&&!terms.every(t=>text.includes(t)))return false
  if(travel){
  const cat=$('#filter-cat'),area=$('#filter-area'),amount=+$('#filter-budget').value
  const features=(x.sections['Facilities & amenities']||[]).map(row=>row[1])
@@ -198,7 +213,12 @@ function search(){
  return (!cat.value||text.includes(cat.selectedOptions[0].textContent.toLowerCase()))&&(!area.value||text.includes(area.selectedOptions[0].textContent.toLowerCase()))&&(!amount||x.price&&x.price<amount)
  }
  const by=$('[name=by]').value
- if(!['provider','cycle'].every(k=>text.includes($('[name='+k+']').value.trim().toLowerCase())))return false
+ const provider=x.card.querySelector('p.muted')?.textContent.trim().toLowerCase()||''
+ const cycle=x.sections.Program?.[0]?.[1].split('·').slice(1).join(' ').trim().toLowerCase()||''
+ const fields=[x.title,provider,...['IskoLink summary','Eligibility'].flatMap(k=>(x.sections[k]||[]).map(row=>row[1]))]
+ const alias=phrase.match(/^(.+?)\s+scholarships?$/)
+ if(!fields.join(' ').toLowerCase().includes(phrase)&&!(alias&&provider.includes(alias[1])))return false
+ if(!provider.includes($('[name=provider]').value.trim().toLowerCase())||!cycle.includes($('[name=cycle]').value.trim().toLowerCase()))return false
  return (!by||x.date<=by)&&Object.values(group).every(values=>values.some(v=>text.includes(v)))
  })
  entries.forEach(x=>x.card.hidden=!visible.includes(x))
@@ -206,7 +226,8 @@ function search(){
  else{
  $('.results h2').textContent='Search results ('+visible.length+')'
  const sort=$('[name=sort]').value
- visible.sort((a,b)=>sort==='deadline'?a.date.localeCompare(b.date):a.i-b.i)
+ const titleMatch=x=>Number(x.title.toLowerCase().includes(phrase))
+ visible.sort((a,b)=>sort==='deadline'?a.date.localeCompare(b.date):sort==='relevance'?titleMatch(b)-titleMatch(a)||a.i-b.i:a.i-b.i)
  for(const x of visible)x.card.parentElement.append(x.card)
  }
 }
@@ -247,7 +268,7 @@ if(!travel){
  $('.filter-toggle').onclick=()=>{filters.append(panel);filters.showModal()}
  filters.onclose=()=>anchor.prepend(panel)
  for(const b of all('#filter-panel button[type=button]'))b.onclick=()=>filters.close()
- for(const option of all('[name=sort] option'))if(!['','deadline'].includes(option.value))option.disabled=true
+ for(const option of all('[name=sort] option'))if(!['','deadline','relevance'].includes(option.value))option.disabled=true
 }else{
  $('#currency-language-popover')?.remove()
  $('#place-previews')?.remove()
@@ -291,7 +312,7 @@ function openMap(chosen){
  element(panel,'h2',x.title)
  element(panel,'p',x.card.querySelectorAll('p')[1]?.textContent||'')
  element(panel,'button','View details',()=>details(x))
- element(panel,'button','Add to trip',()=>{if(!days[0].includes(x))days[0].push(x);showTrip()})
+ element(panel,'button','Add to trip',()=>addToTrip(x))
  const start=element(panel,'select','');start.setAttribute('aria-label','Starting point')
  entries.filter(y=>y!==x).forEach(y=>start.add(new Option(y.title,y.slug)))
  const status=element(panel,'p','');status.role='status'

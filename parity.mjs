@@ -56,6 +56,7 @@ async function test(width,id){
  }
  if(id==='gymsystem'){
  const nav=async key=>{if(width<901)await click('#adminSidebarToggle');await click('a[href="/admin/'+key+'"]');await l('a[aria-current=page][href="/admin/'+key+'"]').waitFor({state:'attached'});if(width<901)await l('body.mobile-closed').waitFor()}
+ assert.match(await l('.dashboard-list-meta strong').innerText(),/1,500.00/)
  await nav('payments');await click('[data-payment-action=approve]');await click('#adminConfirmAccept')
  await l('tbody tr[data-payment-status=Paid]').waitFor()
  await nav('reports')
@@ -74,6 +75,15 @@ async function test(width,id){
  if(id==='iskolink'||id==='lakbaylink'){
  const travel=id==='lakbaylink',card=travel?'#explore-results-region article':'.results article'
  const title=travel?'Glasshouse':await l(card+' h3').innerText()
+ if(!travel){
+  await l('[name=sort]').selectOption('relevance')
+  await l('[name=provider]').evaluate(el=>{el.value='Public Health'})
+  await l('[name=q]').fill('Erasmus Mundus')
+  assert.equal(await f.locator(card+':visible').count(),0)
+  await l('[name=provider]').evaluate(el=>{el.value=''})
+  await l('[name=q]').fill('Europubhealth+ scholarships')
+  await f.locator(card+':visible').filter({hasText:'Europubhealth+'}).first().waitFor()
+ }
  await l('[name=q]').fill('xxxnomatch');assert.equal(await f.locator(card+':visible').count(),0)
  await l('[name=q]').fill(title.trim().split(' ')[0])
  await click(card+':visible '+(travel?'h2 a':'footer a'))
@@ -87,7 +97,9 @@ async function test(width,id){
  await l('#place-panel [role=status]:not(:empty)').waitFor()
  await f.locator('#place-panel').getByText(/km ·/).waitFor()
  await f.locator('#place-panel').getByText('Add to trip').click()
- await button('Remove');await button('Add day');await l('input[placeholder="Custom stop"]').fill('Lunch');await l('input[placeholder="Cost (PHP)"]').fill('200');await click('.itinerary form button');await f.getByText(/Estimated cost · ₱200/).waitFor()
+ await button('Remove');await button('Add day');await l('input[placeholder="Custom stop"]').fill('Lunch');await l('input[placeholder="Cost (PHP)"]').fill('10000001')
+ assert.equal(await l('input[placeholder="Cost (PHP)"]').evaluate(el=>el.validity.rangeOverflow),true)
+ await l('input[placeholder="Cost (PHP)"]').fill('200');await click('.itinerary form button');await f.getByText(/Estimated cost · ₱200/).waitFor()
  }else{
  await button('Track application');await l('.tracker-fields select').selectOption('Submitted');await button('Save changes')
  await f.locator('.applications').getByText('Submitted',{exact:true}).waitFor();await button('Edit');assert.equal(await l('.tracker-fields select').inputValue(),'Submitted');await button('Save changes')
@@ -95,6 +107,7 @@ async function test(width,id){
  }
  if(id==='dormfinder'){
  await l('#school').selectOption({index:1});await click('#toggleFilters');await click('#toggleFilters')
+ await l('.thumb svg').waitFor({state:'attached'})
  await l('#placePicker').selectOption({index:1});await l('#walkFromMe').waitFor()
  await f.getByText(/Estimated walk/).first().waitFor();await click('#walkFromMe');await f.locator('#walkStatus').filter({hasText:/on foot|unavailable/}).waitFor({timeout:18000})
  await click('#fullDetails')

@@ -282,15 +282,14 @@
 
   function cardHtml(l) {
     const photo = listingPhotos(l)[0];
-    const initial = esc(l.name.charAt(0).toUpperCase());
     const thumb = photo
-      ? `<div class="thumb" data-initial="${initial}"><img src="${esc(photo.url)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`
-      : `<div class="thumb" aria-hidden="true">${initial}</div>`;
+      ? `<div class="thumb"><img src="${esc(photo.url)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`
+      : l.photo_gallery ? '' : `<div class="thumb" aria-hidden="true">${pinIcon}</div>`;
     const price = priceText(l);
     const rating = l.rating ? `<span class="stars">★</span> ${l.rating} (${l.reviews_count})` : 'No reviews yet';
     return `
       <article class="card" data-id="${l.id}">
-        ${photo ? thumb : ''}
+        ${thumb}
         <div>
           <h2><button class="place-title">${esc(l.name)}</button>${state.favs.has(l.id) ? ' <small>Saved</small>' : ''}</h2>
           <div class="facts">${esc(l.address)}</div>
@@ -305,7 +304,7 @@
           </div>
           <div class="facts">
             ${l.verified ? '<span class="badge approved">Verified owner</span>' : ''}
-            ${!l.claimed ? '<span class="badge unclaimed">Not yet claimed</span>' : ''}
+            ${!l.claimed ? '<span class="badge unclaimed">Owner hasn’t confirmed details</span>' : ''}
             ${l.price_stale ? '<span class="badge stale">Price may be outdated</span>' : ''}
             ${l.rating ? `<span>${rating}</span>` : ''}
             ${l.claimed || l.rooms_available != null ? roomsBadge(l, ' open') : ''}
@@ -332,7 +331,7 @@
     if (img.closest('.photo-link')) return img.remove();
     if (!img.closest('.thumb, .gallery')) return;
     const thumb = img.closest('.thumb');
-    if (thumb) { thumb.textContent = thumb.dataset.initial || ''; thumb.setAttribute('aria-hidden', 'true'); }
+    if (thumb) { thumb.innerHTML = pinIcon; thumb.setAttribute('aria-hidden', 'true'); }
     else {
       const gallery = img.closest('.gallery');
       img.closest('figure')?.remove();
@@ -353,7 +352,7 @@
         title: l.name, keyboard: false,
         icon: L.divIcon({
           className: 'leaflet-pin-wrap',
-          html: `<button class="pin${l.rooms_available === 0 ? ' full' : ''}${l.price_min == null ? ' unpriced' : ''}" aria-label="Preview ${esc(l.name)}${hasPhoto ? ' with photos' : ''}">${l.price_min == null ? icon : pinLabel(l.price_min)}</button>`,
+          html: `<button class="pin${l.rooms_available === 0 ? ' full' : ''}${l.price_min == null ? ' unpriced' : ''}" aria-label="Preview ${esc(l.name)}${hasPhoto ? ' with photos' : ''}">${l.price_min == null ? icon : (hasPhoto ? '' : pinIcon) + pinLabel(l.price_min)}</button>`,
           iconSize: [36, 36],
         }),
       });
@@ -481,7 +480,7 @@
       ${l.nearby_street ? nearbyStreet(l, coords) : ''}
       <div class="tags"><span>${esc(l.type_label)}</span><span>${esc(l.gender_label)}</span>
         ${l.verified ? '<span class="badge approved">Verified owner</span>' : ''}
-        ${l.claimed ? roomsBadge(l, ' open') : '<span class="badge unclaimed">Not yet claimed</span>'}
+        ${l.claimed ? roomsBadge(l, ' open') : '<span class="badge unclaimed">Owner hasn’t confirmed details</span>'}
       </div>
       <div class="d-price">${priceText(l)}${l.price_min != null ? ' / month' : ''}</div>
       <div class="d-actions">
@@ -841,7 +840,7 @@
       ['Rooms open', (l) => (l.rooms_available == null ? 'Ask' : l.rooms_available)],
       ['Nearest campus', nearest],
       ['Rating', (l) => (l.rating ? `${l.rating} ★ (${l.reviews_count})` : 'No reviews yet')],
-      ['Status', (l) => (l.claimed ? (l.verified ? 'Verified owner' : 'Owner-run') : 'Not yet claimed')],
+      ['Listing status', (l) => (l.claimed ? (l.verified ? 'Verified owner' : 'Listed by owner') : 'Owner hasn’t confirmed details')],
       ['Amenities', (l) => (l.amenities?.length ? l.amenities.map((a) => esc(a.name)).join(', ') : '—')],
     ];
     return `<table class="cmp-table"><thead><tr><th></th>${items.map((l) => `<th><a href="#place-${l.id}" data-open="${l.id}">${esc(l.name)}</a></th>`).join('')}</tr></thead><tbody>
@@ -1141,7 +1140,7 @@
       <div class="tags">
         <span class="badge">${esc(l.type_label)}</span>
         <span class="badge">${esc(l.gender_label)}</span>
-        ${l.claimed ? roomsBadge(l, ' room(s) open') : '<span class="badge unclaimed">Not yet claimed</span>'}
+        ${l.claimed ? roomsBadge(l, ' room(s) open') : '<span class="badge unclaimed">Owner hasn’t confirmed details</span>'}
         ${l.verified ? '<span class="badge approved" title="An admin confirmed this owner by phone">Verified owner</span>' : ''}
         ${l.rating ? `<span class="badge"><span class="stars">★</span> ${l.rating} (${l.reviews_count})</span>` : ''}
       </div>
