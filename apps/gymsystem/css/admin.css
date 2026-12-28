@@ -273,17 +273,6 @@ body.admin-body {
     border-radius: 28px;
 }
 
-.admin-toolbar {
-    position: absolute;
-    top: 16px;
-    right: 22px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin: 0;
-    z-index: 2;
-}
-
 .toolbar-actions {
     display: flex;
     gap: 12px;
@@ -862,6 +851,11 @@ body.admin-body {
     }
 }
 
+@media (max-width: 480px) {
+    .modal-backdrop { padding:12px }
+    .modal-backdrop .modal-card { width:100%; padding:18px; max-height:calc(100dvh - 24px) }
+    .modal-card .modal-actions { display:grid; grid-template-columns:1fr; gap:10px }
+}
 .confirm-card {
     width: min(400px, 92vw);
 }
@@ -1331,7 +1325,23 @@ body.admin-body {
     gap: 10px;
 }
 
+@media (min-width: 1201px) {
+    .dashboard-split:has(> .section-card:only-child) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .quick-action-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+    }
+
+    .quick-action-card {
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+    }
+}
+
 .quick-action-card .quick-action-link {
+    white-space: normal;
     margin-top: 4px;
 }
 
@@ -1531,8 +1541,8 @@ body.admin-body {
         grid-template-columns: 1fr;
     }
 
-    .modal-backdrop {
-        align-items: flex-start;
+    .modal-actions {
+        flex-wrap: wrap;
     }
 
     .notification-panel {

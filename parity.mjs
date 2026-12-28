@@ -64,9 +64,31 @@ async function test(width,id){
  await l('[name=period]').selectOption('weekly');await button('Apply dates')
  assert.equal(await f.locator('.record-table tbody tr').count(),7)
  assert.match(await l('tfoot').innerText(),/1500/)
+ assert.equal(await f.locator('canvas[role=img]').count(),4)
+ if(width===1440||width===390){
+ for(const [format,suffix] of [['CSV','.csv'],['Markdown','.md'],['PDF','.pdf']]){
+  await l('#reportFormatSelect').selectOption(format)
+  const [download]=await Promise.all([p.waitForEvent('download'),button('Download summaries')])
+  assert.ok(download.suggestedFilename().endsWith(suffix))
+  const chunks=[]
+  for await(const chunk of await download.createReadStream())chunks.push(chunk)
+  const bytes=Buffer.concat(chunks)
+  if(format==='PDF')assert.equal(bytes.subarray(0,5).toString(),'%PDF-')
+  else assert.match(bytes.toString(),/1500.00/)
+  await download.delete()
+ }
+ }
  await nav('users');await f.locator('tbody tr').filter({hasText:/Ana Rivera/}).filter({hasText:/Active/}).first().waitFor()
- await nav('inventory');await l('[name=name]').fill('Mat');await button('Add product')
+ await nav('inventory');await l('[name=name]').fill('Mat');await l('[name=sku]').fill('MAT-01');await button('Add product')
+ assert.equal(await l('.page-header .pill').innerText(),'1 low-stock item(s)')
+ await l('[name=name]').fill('Duplicate');await l('[name=sku]').fill('mat-01');await button('Add product')
+ await f.getByText(/unique SKU/).waitFor()
+ assert.equal(await f.locator('[name=product_id] option').count(),1)
+ await l('[name=reason]').fill('Opening delivery')
  await l('[name=quantity]').fill('5');await button('Record movement')
+ assert.equal(await l('.page-header .pill').innerText(),'0 low-stock item(s)')
+ await f.getByText('Opening delivery').first().waitFor()
+ assert.match(await l('[name=product_id] option').textContent(),/5 on hand/)
  await l('[name=type]').selectOption({label:'Stock Out'});await l('[name=quantity]').fill('6');await button('Record movement')
  await f.getByText(/exceeds available/).waitFor()
  await nav('dashboard');await nav('inventory')

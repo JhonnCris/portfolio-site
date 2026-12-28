@@ -90,7 +90,8 @@ const values=document.querySelectorAll('.summary-value')
 if($('.dashboard-split')){
  values[0].textContent=users.length
  values[2].textContent=payment.status==='Paid'?'PHP 1,500.00':'PHP 0.00'
- values.forEach(v=>v.parentElement.querySelector('small')?.remove())
+ $('.page-description').textContent=new Intl.DateTimeFormat('en-US',{dateStyle:'full',timeZone:'Asia/Manila'}).format(new Date())+' · Manila time'
+ if(payment.status==='Paid')values[2].parentElement.querySelector('small').textContent='+100% versus last month'
  $('.quick-action-card strong').textContent=+payment.can_approve
  const item=$('.dashboard-list-item')
  const details=document.createElement('div'),meta=document.createElement('div')
@@ -108,20 +109,33 @@ if($('.dashboard-split')){
 }
 function inventory(){
  const select=$('[name=product_id]')
- select.replaceChildren(...products.map((p,i)=>new Option(p.name,i)))
+ const low=products.filter(p=>p.qty<=Number(p.reorder_level)).length
+ const badge=$('.page-header .pill')
+ badge.textContent=low+' low-stock item(s)'
+ badge.className='pill '+(low?'inactive':'active')
+ const sorted=[...products].sort((a,b)=>a.name.localeCompare(b.name))
+ select.replaceChildren(...sorted.map(p=>new Option(p.name+' ('+p.qty+' on hand)',products.indexOf(p))))
  const search=$('[name=search]').value.toLowerCase(),type=$('[name=movement]').value
  const [items,logs]=document.querySelectorAll('tbody')
  function rows(body,data){
   body.replaceChildren()
   for(const cells of data){
    const tr=body.insertRow()
-   for(const value of cells)tr.insertCell().textContent=value
+   for(const value of cells){
+    const cell=tr.insertCell()
+    if(typeof value==='object'&&value){
+     const name=document.createElement('strong'),sku=document.createElement('span')
+     name.textContent=value.name
+     sku.textContent=value.sku||'No SKU'
+     cell.append(name,document.createElement('br'),sku)
+    }else cell.textContent=value
+   }
   }
-  if(!data.length){const td=body.insertRow().insertCell();td.colSpan=7;td.textContent='No matching records.'}
+  if(!data.length){const td=body.insertRow().insertCell();td.colSpan=body===items?5:7;td.textContent=body===items?'No products yet.':'No matching movements.';if(body===items)td.className='table-empty'}
  }
  const match=p=>(p.name+' '+p.sku).toLowerCase().includes(search)
- rows(items,products.filter(match).map(p=>[p.name,'—',p.qty,p.reorder_level,'PHP '+Number(p.sale_price).toFixed(2)]))
- rows(logs,movements.filter(m=>match(m.product)&&(!type||type===m.type)).map(m=>[today,m.product.name,m.type,m.quantity,m.after,m.reference_number,'Front Desk']))
+ rows(items,sorted.filter(match).map(p=>[p,'—',p.qty,p.reorder_level,'PHP '+Number(p.sale_price).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})]))
+ rows(logs,movements.filter(m=>match(m.product)&&(!type||type===m.type)).map(m=>[m.time,m.product.name,m.type,m.quantity,m.after,[m.reference_number,m.reason].filter(Boolean).join(' '),'Front Desk']))
 }
 if($('[name=product_id]'))inventory()
 document.addEventListener('submit',e=>{
@@ -129,14 +143,16 @@ document.addEventListener('submit',e=>{
  const f=e.target,d=Object.fromEntries(new FormData(f))
  if(f.id==='userForm'||f.elements.namedItem('period'))return
  if(f.dataset.inventory==='products'){
- if(!d.name.trim()||products.some(p=>d.sku&&p.sku===d.sku))return notify('Enter a product name and a unique SKU.')
+ d.name=d.name.trim();d.sku=d.sku.trim()
+ if(d.name.length>150||d.sku.length>100||d.category.length>100||Number(d.reorder_level)>4294967295||[d.cost_price,d.sale_price].some(v=>Number(v)>9999999999.99||!/^[0-9]+(?:\.[0-9]{1,2})?$/.test(v)))return notify('Check the product details, prices and reorder level.')
+ if(!d.name||products.some(p=>d.sku&&p.sku.toLowerCase()===d.sku.toLowerCase()))return notify('Enter a product name and a unique SKU.')
  products.push({...d,qty:0});f.reset();notify('Product added. Use a stock movement to set its opening quantity.')
  }else if(f.dataset.inventory==='movements'){
  const p=products[d.product_id],n=Number(d.quantity)
- if(!p||!Number.isInteger(n)||n<(d.type==='Adjustment'?0:1))return notify('Check the product and quantity.')
+ if(!p||d.reference_number.length>100||d.reason.length>255||n>4294967295||!Number.isInteger(n)||n<(d.type==='Adjustment'?0:1))return notify('Check the product and quantity.')
  const after=d.type==='Adjustment'?n:p.qty+(d.type==='Stock Out'?-n:n)
  if(after<0||after>4294967295)return notify('Stock movement exceeds available inventory or storage limits.')
- p.qty=after;movements.unshift({...d,product:p,after});f.reset();notify('Stock movement recorded.')
+ p.qty=after;movements.unshift({...d,product:p,after,time:day(new Date())+' '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Manila'})});f.reset();notify('Stock movement recorded.')
  }else if(!$('[name=product_id]'))return unavailable()
  inventory()
 })

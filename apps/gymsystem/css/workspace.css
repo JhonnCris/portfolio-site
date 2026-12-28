@@ -26,7 +26,17 @@ body:is(.admin-body,.member-body,.staff-body) { background:#f4f6fa; color:#14203
     body .topbar-card { min-width:0; width:100% }
     body .sidebar-toggle-btn { min-height:44px; min-width:44px }
 }
-.admin-content .admin-toolbar { position:static; justify-content:flex-end; flex-wrap:wrap; margin-bottom:.6rem }
+main .workspace-heading { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+main .workspace-heading .page-title { flex:1 1 auto; min-width:0 }
+main .workspace-heading .toolbar-actions:not(:has(*)) { display:none }
+main .workspace-heading .gym-bell { margin-left:0 }
+main .workspace-heading:has(.gym-bell[open]) { align-items:flex-start }
+main.admin-content .workspace-heading { margin-bottom:12px }
+main .workspace-heading + :is(.page-header,.hero-panel,.page-section:has(>.page-header:first-child)) { margin-top:0 }
+main .workspace-heading + .page-header, main .workspace-heading + .hero-panel,
+main .workspace-heading + .page-section > .page-header:first-child { padding-top:0 }
+main .workspace-heading + .hero-panel .page-subtitle,
+main .page-header :is(.page-subtitle,.page-description):first-child { margin-top:0 }
 .toolbar-actions { flex-wrap:wrap }
 .staff-content { align-content:start; gap:16px }
 .coach small,.coach time { color:var(--ds-muted); font-weight:600 }
@@ -112,10 +122,13 @@ main :is(.form-grid,form.detail-list) {
     display:grid; gap:16px; align-items:start; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
 }
 main :is(.form-grid,form.detail-list)>:is(.modal-actions,.action-row,button,p,details,fieldset,div:not(.field),label:has(textarea)) { grid-column:1/-1 }
+/* Keep controls on the same baseline when one label wraps. */
+main .form-grid > :is(.field,label):has(input:not([type=hidden]),select) { align-self:end; min-width:0 }
+main .form-grid > label:has(> input:is([type=checkbox],[type=radio])) { grid-column:1/-1 }
 main :is(.form-grid,form.detail-list)>button { justify-self:start }
 main :is(.form-grid,form.detail-list,.coach) label { display:grid; gap:6px; color:#334563; font-size:var(--ds-label); font-weight:600; min-width:0 }
 main :is(.form-grid,form.detail-list,.coach) :is(input:not([type=checkbox],[type=radio],[type=hidden]),select,textarea) {
-    width:100%; min-width:0; min-height:44px; padding:10px 12px; background:#fff; color:#18253d;
+    width:100%; min-width:0; min-height:44px; padding:10px 12px; background-color:#fff; color:#18253d;
     border:1px solid #acbacd; border-radius:8px; font:var(--ds-input-font);
 }
 main .table-wrap { max-width:100%; overflow-x:auto }
@@ -145,10 +158,19 @@ main :is(p,div)[role=status]:not(.toast,.member-toast,.success,.alert) { backgro
 main :is(.alert.success,p.success[role=status]) { color:#14532d; background:#dcfce7 }
 body .sidebar-bottom .meta-label { color:#b3c6e0 }
 main .section-card+.section-card { margin-top:16px }
+main .dashboard-split > .section-card + .section-card { margin-top:0 }
 main .section-card>.page-title { margin-bottom:1rem }
 main .section-card>form:not(.form-grid),main .toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-block:14px }
 main .section-card>form:not(.form-grid) label { display:grid; gap:6px; max-width:100% }
 main .section-card>form:not(.form-grid) input { min-height:44px; max-width:100%; padding:10px 12px }
+main .field-grid > .field { flex:1 1 14rem; min-width:0 }
+main .field-grid > .field:last-child { flex:0 1 auto }
+main .toolbar .search-field { flex:1 1 18rem; min-width:0 }
+main .toolbar > .select { flex:1 1 11rem; min-width:0 }
+@media(max-width:640px) {
+    main .toolbar > :is(.select,.search-field), main .field-grid > .field, main .field-grid > .field:last-child { flex-basis:100% }
+    main .field-grid > .field button { width:100% }
+}
 main .table-wrap th[scope=row] { text-align:left; letter-spacing:normal; text-transform:none }
 main :is(.table-card,.section-card)>.table-wrap:not(:first-child) { margin-top:16px }
 main .coach .notice { display:block; margin-top:1rem; border-radius:8px }
@@ -196,8 +218,12 @@ main #scan-panel summary { padding:12px 16px; min-height:44px; cursor:pointer; f
     body.mobile-closed :is(.staff-sidebar,.admin-sidebar,.member-sidebar) { padding:10px 18px; gap:0 }
     body .sidebar-brand-row .brand-logo { width:42px; height:42px }
     body main.staff-content { padding-top:6px; gap:12px }
-    main .admin-toolbar { gap:8px; margin-bottom:16px }
-    main .admin-toolbar .gym-bell summary > span:first-of-type { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+    main .workspace-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px }
+    main .workspace-heading .toolbar-actions { grid-column:1/-1; grid-row:2 }
+    main .workspace-heading .gym-bell:not([open]) { grid-area:1/2 }
+    main .workspace-heading .gym-bell[open] { grid-column:1/-1 }
+    main .workspace-heading:not(:has(.gym-bell:not([open]))) .page-title { grid-column:1/-1 }
+    main .workspace-heading .gym-bell summary > span:first-of-type { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
     main .checkin-form .action-row button { padding-inline:12px }
 }
 
@@ -341,9 +367,16 @@ main .detail-list :is(input,textarea,select) {
     box-sizing:border-box; max-width:100%; min-width:0; padding-inline:12px;
     border:1px solid #8495af; background-color:white;
 }
+main :is(.form-grid,.record-table,.detail-list,.coach) :is(.field select,select.select,select.staff-input,select.status-select) { padding-inline-end:36px }
 main .record-table form:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+main .record-table form > label:has(> select) { display:grid; gap:6px; min-width:0; max-width:100% }
+main .record-table form:has([name=resolution_note]) { align-items:end }
 main .record-table form[hidden] { display:none }
 main .record-table .actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+@container (width > 800px) {
+    main .record-table:has(th:nth-child(9)) :is(td,th) { padding-inline:8px }
+    main .record-table th, main .record-table .pill, main .record-table [data-label="Status"] { overflow-wrap:normal }
+}
 @container (max-width: 800px) {
     main .table-wrap table.record-table { display:block; width:100%; min-width:0; padding:0; margin:0 }
     main .record-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
@@ -369,7 +402,8 @@ main .record-table .actions { display:flex; flex-wrap:wrap; align-items:center; 
     main .record-table tbody tr > [data-label]:first-child {
         grid-template-columns:minmax(0,1fr); gap:5px;
     }
-    main .record-table tbody td[data-label] > br { display:none }
+    main .record-table tbody td[data-label]:has(> br) { display:block }
+    main .record-table tbody td[data-label]:has(> br)::before { display:block; margin-bottom:5px }
     main .record-table :is(tbody,tfoot) th[scope=row] { background:none }
     main .record-table tbody td > * { min-width:0; max-width:100%; box-sizing:border-box; white-space:normal }
     main .record-table td :is(form,.actions) { width:100%; gap:10px }

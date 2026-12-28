@@ -143,11 +143,12 @@
                                                                         </nav>
         </div>
         <div class="sidebar-bottom">
-            
+
         </div>
     </aside>
     <main class="admin-content">
-        <div class="admin-toolbar">
+        <header class="workspace-heading">
+            <h1 class="page-title">Reports and Analytics</h1>
             <div class="toolbar-actions">
                                             </div>
             <details class="gym-bell" style="max-width:100%;overflow-wrap:anywhere">
@@ -156,10 +157,10 @@
 <section style="background:white;color:var(--ds-ink);padding:14px;border-radius:12px;max-width:30rem">
 <p>You’re all caught up.</p><a href="/inbox" style="color:var(--ds-brand);text-decoration:underline">All notifications and preferences</a>
 </section></details>
-        </div>
+        </header>
             <div class="page-header">
         <div>
-            <h1 class="page-title">Reports and Analytics</h1>
+
             <a class="btn" href="/admin/exports">Detailed reports and spreadsheets</a>
             <p class="page-description">Financial totals use settlement dates. Pending and failed payments are excluded.</p>
         </div>
@@ -176,14 +177,113 @@
             <button class="btn primary">Apply dates</button>
         </form>
         <p class="analytics-note"> · Asia/Manila · PHP</p>
-        
-        <button type="button" class="btn" data-report-export="all">Download CSV</button>
+
+        <label class="field-label">Format <select id="reportFormatSelect" class="select"><option>CSV</option><option>PDF</option><option>Markdown</option></select></label>
+        <button type="button" class="btn" data-report-export="all">Download summaries</button>
         <button type="button" class="btn">Print</button>
         <p id="exportStatus" role="status"></p>
         <div class="table-wrap"><table class="record-table"><caption>Settled amounts in PHP</caption>
         <thead><tr><th>Period</th><th>Joined</th><th>Gross</th><th>Refunded</th><th>Net collected</th></tr></thead><tbody></tbody><tfoot><tr><th data-label="Period">Total</th><td data-label="Joined">0</td>
             <td data-label="Gross">0.00</td><td data-label="Refunded">0.00</td><td data-label="Net collected">0.00</td>        </tr></tfoot></table></div>
-    </section></main>
+    </section>
+<section class="section-card">
+        <div class="page-header compact-header">
+            <div class="section-heading">
+                <span class="inline-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#reports"></use></svg>
+</span>
+                <strong>Membership &amp; Revenue Growth</strong>
+            </div>
+            <button class="btn" type="button" data-report-export="growth"><span class="button-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#export"></use></svg>
+</span><span>Export</span></button>
+        </div>
+
+        <div class="report-kpis">
+            <div class="report-kpi">
+                <div class="report-kpi-head">
+                    <span>Highest net period</span>
+
+                </div>
+                <strong>—</strong>
+                <small>₱0.00</small>
+            </div>
+            <div class="report-kpi">
+                <div class="report-kpi-head">
+                    <span>Members joined</span>
+
+                </div>
+                <strong>0</strong>
+                <small>Joined in the selected period</small>
+            </div>
+            <div class="report-kpi">
+                <div class="report-kpi-head">
+                    <span>Net collected</span>
+
+                </div>
+                <strong>₱0.00</strong>
+                <small>Settled payments less completed refunds</small>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-card-header">
+                    <div>
+                        <h2>Membership Growth</h2>
+                        <p class="chart-card-subtitle">New joins by date</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="membershipGrowthChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-card-header">
+                    <div>
+                        <h2>Revenue Overview</h2>
+                        <p class="chart-card-subtitle">Net collected in PHP</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="revenueOverviewChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+<div class="analytics-grid"><section class="chart-card">
+            <div class="page-header compact-header">
+                <div class="section-heading">
+                    <span class="inline-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#visits"></use></svg>
+</span>
+                    <strong>Peak Hours Analysis</strong>
+                </div>
+                <button class="btn" type="button" data-report-export="peak-hours"><span class="button-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#export"></use></svg>
+</span><span>Export</span></button>
+            </div>
+
+            <div class="chart-container line-chart-card">
+                <canvas id="peakHoursChart"></canvas>
+            </div>
+
+            <p class="analytics-note">Peak slot: 00:00 with 0 logged check-ins.</p>
+        </section>
+<section class="chart-card">
+            <div class="page-header compact-header">
+                <div class="section-heading">
+                    <span class="inline-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#users"></use></svg>
+</span>
+                    <strong>Plan mix of members who joined</strong>
+                </div>
+                <button class="btn" type="button" data-report-export="membership-distribution"><span class="button-icon"><svg class="ui-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="images/phosphor.svg#export"></use></svg>
+</span><span>Export</span></button>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="membershipDistributionChart"></canvas>
+            </div>
+
+            <p class="analytics-note">Leading plan: N/A with 0 members.</p>
+        </section></div></main>
 </div>
 <div class="notification-panel" id="adminNotificationPanel" hidden="">
     <div class="notification-panel-head">
@@ -207,4 +307,4 @@
         </div>
     </div>
 </div>
-<script src="local.js"></script><script src="reports.js"></script><script src="portal-accessibility.js"></script></body></html>
+<script src="local.js"></script><script src="charts.js"></script><script src="documents.js"></script><script src="reports.js"></script><script src="portal-accessibility.js"></script></body></html>
