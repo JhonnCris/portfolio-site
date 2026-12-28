@@ -1,0 +1,241 @@
+[
+  {
+    "id": "ssk-laundry",
+    "name": "SSK Laundry Hub Management System",
+    "category": "Client project",
+    "status": "Hosted evaluation",
+    "summary": "Staff can follow a load from drop-off to pickup, while managers set service rates, check stock and review sales.",
+    "challenge": "The shop needed to keep its earlier sales records without counting them a second time in daily reports.",
+    "work": "On the development team, I worked on machine scheduling, stock availability and a separate historical ledger. I reconciled weekly totals against source records and tested who could see the underlying entries.",
+    "verification": "Local checks covered transaction states and role restrictions. The team also checked historical filters and totals on the hosted evaluation build. Formal acceptance is a separate step.",
+    "stack": [
+      "PHP",
+      "Laravel",
+      "Blade",
+      "TiDB",
+      "Pest"
+    ],
+    "repo": "JhonnCris/SSK-Laundry",
+    "short": "SSK Laundry",
+    "images": [
+      [
+        "ssk.webp",
+        "Admin sales and machine overview"
+      ],
+      [
+        "load.webp",
+        "Staff transaction form and service options"
+      ]
+    ],
+    "caption": "Local shop walkthrough with sample transactions",
+    "flow": [
+      "Staff copy orders into a notebook",
+      "Choose service → Calculate charge → Record payment"
+    ],
+    "need": "We still record orders by hand."
+  },
+  {
+    "id": "iskolink",
+    "name": "IskoLink",
+    "category": "Web development",
+    "status": "Private beta",
+    "summary": "Students can find scholarships that fit their studies, save opportunities and follow official provider links to apply.",
+    "challenge": "Program requirements and deadlines change between application cycles. Students need to know which information is current and where it came from.",
+    "work": "I worked on the scholarship directory, profile matching and responsive study filters. The database separates each program from its application cycles and revisions. Staff review sources and destinations before publication.",
+    "verification": "I checked search and detail views at narrow widths. The release candidate passed automated application, concurrency and browser checks. Public launch remains pending.",
+    "stack": [
+      "PHP",
+      "Laravel",
+      "PostgreSQL",
+      "PHPUnit",
+      "Playwright"
+    ],
+    "repo": "JhonnCris/Scholarship-Website",
+    "short": "IskoLink",
+    "images": [
+      [
+        "isko.webp",
+        "IskoLink scholarship search and provider directory"
+      ],
+      [
+        "explore.webp",
+        "Official scholarship provider pages"
+      ]
+    ],
+    "caption": "Scholarship directory and official sources",
+    "flow": [
+      "Students revisit scattered announcements",
+      "Search → Check eligibility → Save a program"
+    ],
+    "need": "Our customers struggle to find information."
+  },
+  {
+    "id": "lakbaylink",
+    "name": "LakbayLink",
+    "short": "LakbayLink",
+    "category": "Travel planning",
+    "status": "Release tested",
+    "summary": "Travelers can search Davao and Samal in English, Filipino or Cebuano, compare stops and plan each day on a map.",
+    "challenge": "Travelers often switch between maps and social posts. A change to a listing can also reach visitors before anyone checks it.",
+    "work": "I worked on administrative checks for daily operations and storage capacity. The platform keeps guest itineraries in the browser and routes business updates through review before publication.",
+    "verification": "Release checks covered trip sharing and Android notifications. Guest plans and saved trips have separate storage paths.",
+    "stack": [
+      "PHP",
+      "Laravel",
+      "Blade",
+      "PostgreSQL",
+      "Alpine.js",
+      "Tailwind CSS"
+    ],
+    "repo": "JhonnCris/LakbayLink",
+    "images": [],
+    "caption": "Interactive reconstruction",
+    "flow": [
+      "Travelers juggle separate maps and notes",
+      "Find a stop → Map it → Plan a day"
+    ],
+    "need": "People need help planning a visit."
+  },
+  {
+    "id": "dormfinder",
+    "name": "DormFinder",
+    "category": "Map-based web development",
+    "status": "Local application",
+    "summary": "Students in Davao can compare dorms, boarding houses and bedspaces near campus, then contact owners directly.",
+    "challenge": "A place on the map might have no published rent or room count. Students still need to find it without mistaking missing details for a real offer.",
+    "work": "I built DormFinder, from the Laravel listing API to the Leaflet map. My importer uses OpenStreetMap locations and leaves unreported prices blank. Students can filter by campus, budget, amenities and availability, then share a comparison of up to three places.",
+    "verification": "Owners manage listings and inquiries. I added tests for ownership restrictions, listing approval, student reviews and guest inquiries.",
+    "stack": [
+      "PHP",
+      "Laravel",
+      "Sanctum",
+      "JavaScript",
+      "Leaflet",
+      "OpenStreetMap",
+      "Pest"
+    ],
+    "repo": "JhonnCris/DormFinder",
+    "short": "DormFinder",
+    "images": [
+      [
+        "dorm.webp",
+        "DormFinder campus filters and Davao map"
+      ],
+      [
+        "compare.webp",
+        "Two listings compared by distance, rent and room availability"
+      ]
+    ],
+    "caption": "Local comparison and map © OpenStreetMap contributors",
+    "flow": [
+      "Students compare addresses by hand",
+      "Pick campus → Filter rent → Estimate the walk"
+    ],
+    "need": "Renters need to find places nearby."
+  },
+  {
+    "id": "gymsystem",
+    "name": "GymSystem ERP / WeDumbell",
+    "category": "Web development & database engineering",
+    "status": "Locally tested",
+    "summary": "Members choose plans, staff handle check-ins and inventory, and administrators review payments and financial reports.",
+    "challenge": "Two staff members can review the same payment or book overlapping sessions. Both actions need a consistent view of the member’s account.",
+    "work": "I worked on membership rules, manual payment review and database transactions. The local version locks a member’s record during approval, checks schedule conflicts and restricts access to payment evidence.",
+    "verification": "Local acceptance checks covered simultaneous requests, role permissions, stock reconciliation, report exports and database recovery. The public repository shows an earlier version.",
+    "stack": [
+      "PHP",
+      "Laravel",
+      "Blade",
+      "Eloquent",
+      "MariaDB"
+    ],
+    "repo": "JhonnCris/Gym_Management_System",
+    "short": "WeDumbell",
+    "images": [
+      [
+        "gym.webp",
+        "WeDumbell membership and operations dashboard"
+      ],
+      [
+        "reports.webp",
+        "Settlement report and export options"
+      ]
+    ],
+    "caption": "Local acceptance test with sample records",
+    "flow": [
+      "Staff reconcile receipts and membership lists",
+      "Select plan → Review payment → Activate membership"
+    ],
+    "need": "Our payment and member records disagree."
+  },
+  {
+    "id": "foodtrack",
+    "name": "FoodTrack",
+    "category": "Mobile development & machine learning",
+    "status": "Android QA build",
+    "summary": "A meal diary with offline food recognition. People can correct a suggestion, set a serving and review their daily nutrition.",
+    "challenge": "Similar Filipino dishes can look alike in a photo. A wrong suggestion can change the entire meal record.",
+    "work": "I connected the Flutter meal log to Supabase, refined the review screens and worked on the offline scanner. I prepared labeled food photos, checked for duplicates and compared models on unseen examples.",
+    "verification": "The Android QA build includes PinoyFusion. I tested scanning, corrections and meal logging. Later desktop models still confused some dishes and stayed experimental.",
+    "stack": [
+      "Flutter",
+      "Dart",
+      "Supabase",
+      "PostgreSQL",
+      "TensorFlow Lite"
+    ],
+    "repo": "JhonnCris/FoodTrack_Mobile_Application",
+    "short": "FoodTrack",
+    "images": [
+      [
+        "food.webp",
+        "Daily nutrition totals and meal groups"
+      ],
+      [
+        "meal.webp",
+        "Meal log with serving and calorie details"
+      ]
+    ],
+    "caption": "Android QA screens with sample meals",
+    "flow": [
+      "People look up each meal by hand",
+      "Scan → Confirm portion → Update daily log"
+    ],
+    "need": "We need to log things on a phone."
+  },
+  {
+    "id": "agribuddy",
+    "name": "AgriBuddy",
+    "category": "Embedded systems & IoT",
+    "status": "Team prototype",
+    "summary": "An ESP32 plant monitor displays soil moisture, temperature, humidity and light levels, with LEDs and a buzzer for alerts.",
+    "challenge": "A reading near a threshold can trigger repeated alerts. A disconnected sensor can also look like a valid low reading.",
+    "work": "I worked with the team on sensor integration and bench testing. The firmware uses different thresholds to enter and leave a soil condition, flags unavailable readings and cycles measurements on the OLED display.",
+    "verification": "The team reported a connection to the RS485 nutrient probe during bench testing. Nitrogen, phosphorus and potassium accuracy remains unverified.",
+    "stack": [
+      "ESP32",
+      "Arduino C++",
+      "DHT22",
+      "BH1750",
+      "OLED",
+      "RS485"
+    ],
+    "short": "AgriBuddy",
+    "images": [
+      [
+        "agri.webp",
+        "Wired ESP32 prototype and OLED at the workbench"
+      ],
+      [
+        "soil.webp",
+        "Soil probe interface and LED circuit on a breadboard"
+      ]
+    ],
+    "caption": "Frames from our team’s bench tests",
+    "flow": [
+      "Growers check soil by hand",
+      "Sense → Display readings → Signal excess moisture"
+    ],
+    "need": "We need to monitor conditions automatically."
+  }
+]
