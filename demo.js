@@ -144,8 +144,9 @@ function mapView(el,id){
  const places=dorm?[['Acacia bedspace',7.064,125.595,2500],['South dorm',7.069,125.6,4500],['River boarding house',7.073,125.61,3200],['East dorm',7.077,125.615,5200],['Garden bedspace',7.085,125.613,2800]]:[['People’s Park',7.071,125.608,'Outdoors','City park and sculptures'],['Museo Dabawenyo',7.062,125.61,'Culture','Local history exhibits'],['San Pedro Cathedral',7.065,125.61,'Culture','Historic city landmark'],['Roxas Night Market',7.072,125.615,'Food','Evening food stalls']]
  el.innerHTML=(dorm?'<div class="grid">'+select('Campus',origins.map(o=>o[0]))+select('Radius',['2 km','1 km','0.5 km','5 km'])+select('Monthly budget',['6000 PHP','4000 PHP','3000 PHP'])+'</div>':select('Category',['All stops','Culture','Food','Outdoors']))+'<p>'+(dorm?'Fictional listings · approximate campus centers':'Start at City Hall · sample day trip')+'</p><div class="map">Loading map…</div><div class="pins"></div><div role="status"></div><ol></ol>'
  const [first,radius,budget]=el.querySelectorAll('select'),canvas=el.querySelector('.map'),list=el.querySelector('.pins'),detail=el.querySelector('[role]'),trip=new Set()
- let map,group,resize,origin
+ let map,group,resize,origin,selected
  function show(p){
+  selected=p
   const [name,lat,lng,value,about]=p
   const km=distance(p)*1.25
   detail.innerHTML='<h3>'+name+'</h3>'+(dorm?'₱'+value+'/month · ~'+km.toFixed(2)+' km · '+Math.ceil(km*12)+' min walking (estimate, no road routing)':about+' '+buttons([trip.has(name)?'Remove stop':'Add stop']))
@@ -171,7 +172,9 @@ function mapView(el,id){
   }
   pin(origin,0)
   found.forEach((p,i)=>{pin(p,i+1);const b=document.createElement('button');b.textContent=(i+1)+' · '+p[0];b.onclick=()=>show(p);list.append(b)})
+  if(!found.includes(selected))selected=null
   if(map)map.fitBounds([origin,...found].map(p=>[p[1],p[2]]),{padding:[28,28],maxZoom:16,animate:false})
+  if(selected)show(selected)
  }
  first.onchange=filter
  if(dorm)radius.onchange=budget.onchange=filter
@@ -191,6 +194,7 @@ function mapView(el,id){
  }).catch(error=>{console.error(error);canvas.textContent='Map unavailable. Choose a location below.'})
  return ()=>{resize?.disconnect();map?.remove()}
 }
+
 
 
 

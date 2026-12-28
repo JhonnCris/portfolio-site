@@ -12,3 +12,4 @@ h1,h2,h3{font:400 clamp(46px,6vw,86px)/1.04 var(--serif);letter-spacing:-.05em;m
 @media(prefers-reduced-motion:no-preference){a,button{transition:color .16s,background-color .16s}}
 .receipt h2{font-size:clamp(25px,2.4vw,35px);margin:10px 0 24px}.avatar{width:54px;height:54px;border-radius:50%;background:url(/assets/profile.jpg) 50% 11%/235% auto}.receipt:after{height:8px;bottom:auto}
 [hidden]{display:none!important}@media(max-width:450px){.hero .cta{gap:8px;padding:12px}.hero .actions{gap:12px;font-size:13px}.hero .actions a{font-size:13px}}
+main>section:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 600px}
