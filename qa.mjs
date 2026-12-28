@@ -26,8 +26,7 @@ async function check(path){
 }
 await go('/')
 await page.screenshot({path:'previews/'+(width>800?'desktop':'mobile')+'.png'})
-await btn('Add load');assert.equal(await loc('.total strong').innerText(),'₱540')
-await click('#pay');await click('#pay')
+await btn('Next image');await btn('Previous image')
 if(width<800){await btn('Menu');await page.keyboard.press('Escape')}
 await check('/')
 for(let i=0;i<7;i++){await click('[data-index="'+i+'"]');await loc('.demo header').waitFor()}
@@ -60,20 +59,37 @@ for(const [i,path] of paths.entries()){
  if(i===2||i===3)await loc(".pin").first().waitFor()
  await check(path)
  await demo.screenshot({path:'previews/'+width+'-'+i+'.png'})
- await click('.gallery button');await page.keyboard.press('Escape')
+ const initial=await loc('.expand img').getAttribute('src')
+ await btn('Next image')
+ assert.notEqual(await loc('.expand img').getAttribute('src'),initial)
+ await click('.gallery button');await page.keyboard.press('ArrowLeft')
+ assert.equal(await loc('#photo img').getAttribute('src'),initial)
+ await page.keyboard.press('Escape')
  console.log(width,path,'OK')
 }
 for(const path of ['/about/','/expertise/','/privacy/','/contact/?project=iskolink&need=1']){await go(path);await check(path)}
 await click('form button');assert(await loc('input:invalid').count())
 await loc('[name=Name]').fill('QA');await loc('[name=Email]').fill('qa@example.org')
 await loc('textarea').first().evaluate(e=>{if(!e.value.includes('IskoLink'))throw Error('context')})
-await click('form button');await btn('Copy draft');assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('IskoLink'))
+await btn('Preview draft');await btn('Copy draft');assert((await page.evaluate(()=>navigator.clipboard.readText())).includes('IskoLink'))
+let sends=0
+await page.route('https://formsubmit.co/**',route=>{
+ assert.equal(route.request().postDataJSON().email,'qa@example.org')
+ return route.fulfill({json:{success:++sends===2?'true':'false'}})
+})
+await click('form button')
+await page.getByText(/Delivery could not/).waitFor()
+assert.equal(await loc('[name=Name]').inputValue(),'QA')
+await click('form button')
+await page.getByText(/accepted for delivery/).waitFor()
+assert(await loc('form .cta').isDisabled())
 console.log('contact OK',width)
 await page.route('https://tile.openstreetmap.org/**',r=>r.abort())
-await go('/work/dormfinder/');await click('.pins button');await loc('text=Some map tiles unavailable').first().waitFor();assert((await loc('.demo #body').innerText()).includes('min walking'))
+await go('/work/dormfinder/');await loc('.demo').scrollIntoViewIfNeeded();await click('.pins button');await loc('text=Some map tiles unavailable').first().waitFor();assert((await loc('.demo #body').innerText()).includes('min walking'))
 await page.close()
 }
 }finally{await browser.close()}
+
 
 
 

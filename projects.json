@@ -25,9 +25,13 @@
       [
         "load.webp",
         "Staff transaction form and service options"
+      ],
+      [
+        "processing.png",
+        "Staff track the order through washing and pickup"
       ]
     ],
-    "caption": "Local shop walkthrough with sample transactions",
+    "caption": "Inside SSK Laundry Hub",
     "flow": [
       "Staff copy orders into a notebook",
       "Choose service → Calculate charge → Record payment"
@@ -38,11 +42,11 @@
     "id": "iskolink",
     "name": "IskoLink",
     "category": "Web development",
-    "status": "Private beta",
+    "status": "Online",
     "summary": "Students can find scholarships that fit their studies, save opportunities and follow official provider links to apply.",
     "challenge": "Program requirements and deadlines change between application cycles. Students need to know which information is current and where it came from.",
     "work": "I worked on the scholarship directory, profile matching and responsive study filters. The database separates each program from its application cycles and revisions. Staff review sources and destinations before publication.",
-    "verification": "I checked search and detail views at narrow widths. The release candidate passed automated application, concurrency and browser checks. Public launch remains pending.",
+    "verification": "I checked search and detail views at narrow widths. The release candidate passed automated application, concurrency and browser checks. The public directory is available online.",
     "stack": [
       "PHP",
       "Laravel",
@@ -54,6 +58,10 @@
     "short": "IskoLink",
     "images": [
       [
+        "iskolink.jpg",
+        "Scholarship search on IskoLink"
+      ],
+      [
         "isko.webp",
         "IskoLink scholarship search and provider directory"
       ],
@@ -62,19 +70,20 @@
         "Official scholarship provider pages"
       ]
     ],
-    "caption": "Scholarship directory and official sources",
+    "caption": "Scholarship search and provider directory",
     "flow": [
       "Students revisit scattered announcements",
       "Search → Check eligibility → Save a program"
     ],
-    "need": "Our customers struggle to find information."
+    "need": "Our customers struggle to find information.",
+    "live": "https://iskolink.onrender.com/"
   },
   {
     "id": "lakbaylink",
     "name": "LakbayLink",
     "short": "LakbayLink",
     "category": "Travel planning",
-    "status": "Release tested",
+    "status": "Online",
     "summary": "Travelers can search Davao and Samal in English, Filipino or Cebuano, compare stops and plan each day on a map.",
     "challenge": "Travelers often switch between maps and social posts. A change to a listing can also reach visitors before anyone checks it.",
     "work": "I worked on administrative checks for daily operations and storage capacity. The platform keeps guest itineraries in the browser and routes business updates through review before publication.",
@@ -88,13 +97,27 @@
       "Tailwind CSS"
     ],
     "repo": "JhonnCris/LakbayLink",
-    "images": [],
-    "caption": "Interactive reconstruction",
+    "images": [
+      [
+        "lakbay.jpg",
+        "Search for places across Davao"
+      ],
+      [
+        "places.jpg",
+        "Compare destinations in Davao and Samal"
+      ],
+      [
+        "itinerary.jpg",
+        "Arrange stops in the day planner"
+      ]
+    ],
+    "caption": "Inside LakbayLink",
     "flow": [
       "Travelers juggle separate maps and notes",
       "Find a stop → Map it → Plan a day"
     ],
-    "need": "People need help planning a visit."
+    "need": "People need help planning a visit.",
+    "live": "https://lakbaylink.ddnsfree.com/"
   },
   {
     "id": "dormfinder",
@@ -126,7 +149,7 @@
         "Two listings compared by distance, rent and room availability"
       ]
     ],
-    "caption": "Local comparison and map © OpenStreetMap contributors",
+    "caption": "Campus search and housing comparison",
     "flow": [
       "Students compare addresses by hand",
       "Pick campus → Filter rent → Estimate the walk"
@@ -153,15 +176,27 @@
     "short": "WeDumbell",
     "images": [
       [
-        "gym.webp",
-        "WeDumbell membership and operations dashboard"
+        "gym-dashboard.jpg",
+        "Gym overview and daily actions"
       ],
       [
-        "reports.webp",
-        "Settlement report and export options"
+        "gym-inventory.jpg",
+        "Add a product and record stock movement"
+      ],
+      [
+        "gym-classes.jpg",
+        "Check schedules and class capacity"
+      ],
+      [
+        "gym-reports.jpg",
+        "Review settled payments by month"
+      ],
+      [
+        "login.jpg",
+        "WeDumbell sign-in"
       ]
     ],
-    "caption": "Local acceptance test with sample records",
+    "caption": "Inside the WeDumbell admin portal",
     "flow": [
       "Staff reconcile receipts and membership lists",
       "Select plan → Review payment → Activate membership"
@@ -196,7 +231,7 @@
         "Meal log with serving and calorie details"
       ]
     ],
-    "caption": "Android QA screens with sample meals",
+    "caption": "Android meal diary",
     "flow": [
       "People look up each meal by hand",
       "Scan → Confirm portion → Update daily log"
@@ -231,7 +266,7 @@
         "Soil probe interface and LED circuit on a breadboard"
       ]
     ],
-    "caption": "Frames from our team’s bench tests",
+    "caption": "Photos from our bench tests",
     "flow": [
       "Growers check soil by hand",
       "Sense → Display readings → Signal excess moisture"

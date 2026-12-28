@@ -1,5 +1,5 @@
 const scenarios={
- 'ssk-laundry':['SSK Laundry Hub','#053827','Choose a customer and service.|Change the load count and payment status.|Review the amount and save a sample order.',laundry],
+ 'ssk-laundry':['SSK Laundry Hub','#053827','Choose a customer and service.|Change the load count and payment status.|Review the amount and save the order.',laundry],
  gymsystem:['WeDumbell','#181818','Select a member and plan.|Submit a payment for review.|Approve it and check membership status.',laundry],
  iskolink:['IskoLink','#224e91','Search by scholarship name or level.|Review eligibility and save a program.|Switch to saved opportunities.',scholarships],
  foodtrack:['FoodTrack','#206144','Pick a food photo for a simulated scan.|Confirm the result and serving size.|Log the meal, then try deleting and restoring it.',food],
@@ -15,7 +15,7 @@ export function mount(box,id){
  const root=box.shadowRoot||box.attachShadow({mode:'open'})
  const [title,color,hints,render]=scenarios[id]
  const steps=hints.split('|')
- root.innerHTML=`<link rel="stylesheet" href="/demo.css"><div id="frame" style="--color:${color}"><header><strong>${title}</strong>Sample data</header><nav aria-label="Preview controls">${buttons(['Guide','Reset','Fullscreen'])}</nav><div id="guide" hidden><span></span><button>Next</button></div><div id="body"></div></div><dialog aria-label="${title} fullscreen"></dialog>`
+ root.innerHTML=`<link rel="stylesheet" href="/demo.css"><div id="frame" style="--color:${color}"><header><strong>${title}</strong></header><nav aria-label="Preview controls">${buttons(['Guide','Reset','Fullscreen'])}</nav><div id="guide" hidden><span></span><button>Next</button></div><div id="body"></div></div><dialog aria-label="${title} fullscreen"></dialog>`
  const q=s=>root.querySelector(s),frame=q('#frame'),dialog=q('dialog'),body=q('#body')
  const [guide,reset,full]=root.querySelectorAll('nav button')
  let step=-1,cleanup
@@ -115,7 +115,7 @@ function food(el){
   amount=Math.round(kcal[choice.selectedIndex]*qty.valueAsNumber)
   add.disabled=!qty.validity.valid
   add.textContent=add.disabled?'Use ½ to 10 servings':'Add '+amount+' kcal'
-  el.querySelector('strong').textContent='Today · '+log.reduce((s,m)=>s+(m.deleted?0:m.amount),0)+' kcal (sample values)'
+  el.querySelector('strong').textContent='Today · '+log.reduce((s,m)=>s+(m.deleted?0:m.amount),0)+' kcal (estimate)'
  }
  el.querySelectorAll('.photos button').forEach((b,i)=>b.onclick=()=>{choice.selectedIndex=i;el.querySelector('p').textContent='Simulated result · '+dishes[i];update()})
  add.onclick=()=>{
@@ -142,7 +142,7 @@ function mapView(el,id){
  const dorm=id==='dormfinder'
  const origins=[['UM Matina',7.066,125.594],['Ateneo de Davao',7.072,125.613],['USeP Obrero',7.086,125.616]]
  const places=dorm?[['Acacia bedspace',7.064,125.595,2500],['South dorm',7.069,125.6,4500],['River boarding house',7.073,125.61,3200],['East dorm',7.077,125.615,5200],['Garden bedspace',7.085,125.613,2800]]:[['People’s Park',7.071,125.608,'Outdoors','City park and sculptures'],['Museo Dabawenyo',7.062,125.61,'Culture','Local history exhibits'],['San Pedro Cathedral',7.065,125.61,'Culture','Historic city landmark'],['Roxas Night Market',7.072,125.615,'Food','Evening food stalls']]
- el.innerHTML=(dorm?'<div class="grid">'+select('Campus',origins.map(o=>o[0]))+select('Radius',['2 km','1 km','0.5 km','5 km'])+select('Monthly budget',['6000 PHP','4000 PHP','3000 PHP'])+'</div>':select('Category',['All stops','Culture','Food','Outdoors']))+'<p>'+(dorm?'Fictional listings · approximate campus centers':'Start at City Hall · sample day trip')+'</p><div class="map">Loading map…</div><div class="pins"></div><div role="status"></div><ol></ol>'
+ el.innerHTML=(dorm?'<div class="grid">'+select('Campus',origins.map(o=>o[0]))+select('Radius',['2 km','1 km','0.5 km','5 km'])+select('Monthly budget',['6000 PHP','4000 PHP','3000 PHP'])+'</div>':select('Category',['All stops','Culture','Food','Outdoors']))+'<p>'+(dorm?'Illustrative rents and campus distances':'Start at City Hall · day trip')+'</p><div class="map">Loading map…</div><div class="pins"></div><div role="status"></div><ol></ol>'
  const [first,radius,budget]=el.querySelectorAll('select'),canvas=el.querySelector('.map'),list=el.querySelector('.pins'),detail=el.querySelector('[role]'),trip=new Set()
  let map,group,resize,origin,selected
  function show(p){
