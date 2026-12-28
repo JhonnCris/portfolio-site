@@ -77,10 +77,10 @@ window.AdminNotifications={add:()=>{},confirm:({title,message,confirmText})=>new
  $('#adminConfirmCancel').onclick=()=>finish(false)
  $('#adminConfirmCancel').focus()
 })}
-const pages=['dashboard','users','payments','inventory','classes']
+const pages=['dashboard','users','payments','inventory','classes','reports']
 document.addEventListener('click',e=>{
  const a=e.target.closest('a')
- if(!a)return
+ if(!a||a.hasAttribute('download'))return
  e.preventDefault()
  const key=a.getAttribute('href').split('/')[2]
  if(pages.includes(key))location.replace(key==='dashboard'?'index.html':key+'.html')
@@ -115,7 +115,7 @@ if($('[name=product_id]'))inventory()
 document.addEventListener('submit',e=>{
  e.preventDefault()
  const f=e.target,d=Object.fromEntries(new FormData(f))
- if(f.id==='userForm')return
+ if(f.id==='userForm'||f.elements.namedItem('period'))return
  if(f.dataset.inventory==='products'){
  if(!d.name.trim()||products.some(p=>d.sku&&p.sku===d.sku))return notify('Enter a product name and a unique SKU.')
  products.push({...d,qty:0});f.reset();notify('Product added. Use a stock movement to set its opening quantity.')

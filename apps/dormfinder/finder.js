@@ -1167,7 +1167,7 @@
           <label class="check"><input type="checkbox" name="stayed" required> I stayed at or visited this place</label>
           <label>Your review <textarea name="comment" maxlength="1000" placeholder="Noise, water pressure, owner, curfew…"></textarea></label>
           <p class="error" id="reviewErr"></p>
-          <button class="btn btn-sm">Post review</button>
+          <button class="btn btn-sm">${l.reviews.length?'Update review':'Post review'}</button>
         </form>
       </div>
       ${reportHtml(l)}
@@ -1243,13 +1243,18 @@
       }
     };
 
+    if(l.reviews.length){
+      const form=$('#reviewForm')
+      form.elements.rating.value=String(l.reviews[0].rating)
+      form.elements.comment.value=l.reviews[0].comment||''
+    }
     $('#reviewForm').onsubmit = async (e) => {
       e.preventDefault();
       if (!App.user && !(await App.openAuth('login'))) return;
       const f = e.target;
       try {
         await App.api(`/listings/${l.id}/reviews`, { method: 'POST', body: { rating: +f.rating.value, comment: f.comment.value.trim() || null, stayed: f.stayed.checked } });
-        App.toast('Review posted.');
+        App.toast('Review saved in this preview.');
         openDetail(l.id);
         load();
       } catch (ex) {

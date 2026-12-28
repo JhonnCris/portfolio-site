@@ -1,11 +1,11 @@
 const guides={
- 'ssk-laundry':['Select a returning customer under Customers, then Do Laundry.','Enter a weight, choose Wash, select Washer #1 and enter cash.','Save the order and open Active Laundry or Sales.'],
- gymsystem:['Open Users to review memberships.','Open Inventory and add a product.','Record a stock movement and check the balance.'],
- iskolink:['Search by program or provider.','Open a scholarship to read the program summary.','Choose Track application, set a status and save changes.'],
+ 'ssk-laundry':['Select a returning customer under Customers, then Do Laundry.','Enter a weight, choose Wash, select Washer #1 and enter cash.','Save, update the order in Active Laundry, then check Sales.'],
+ gymsystem:['Approve the pending payment in Payments, then check Reports.','Open Inventory and add a product.','Record a stock movement and check the balance.'],
+ iskolink:['Search by program or provider.','Open a scholarship to review benefits, eligibility and documents.','Choose Track application, set a status and save changes.'],
  foodtrack:['Open the food search from the bottom bar.','Select a food and set a serving.','Log it and check the daily totals.'],
  agribuddy:['Move the soil sensor toward dry and wait for readings to settle.','Increase moisture above 35% to clear the dry state.','At 85% the green indicator and silent buzzer turn on.'],
- dormfinder:['Choose a school and distance.','Open Filters to set a rent limit.','Choose a place on the map and trace a campus walk.'],
- lakbaylink:['Search for a destination.','Explore the map or open a place.','Add a stop and open My trips.']
+ dormfinder:['Choose a school and distance.','Open Filters to set a rent limit.','Trace a campus walk or open full details to review a place.'],
+ lakbaylink:['Search for a destination.','Explore the map or open a place.','Add a stop, then plan another day in My trips.']
 }
 let dispose
 export function mount(box,id){

@@ -16,6 +16,7 @@ function element(parent,tag,text,handler){
  parent.append(el);return el
 }
 function openPanel(title){
+ modal.className=''
  modal.replaceChildren()
  element(modal,'button','Close',()=>modal.close())
  element(modal,'h2',title)
@@ -29,7 +30,8 @@ const entries=all(travel?'#explore-results-region article':'.results article').m
  const body=card.textContent.replace(/\s+/g,' ').trim()
  const date=body.match(/\d{4}-\d\d-\d\d/)?.[0]||'9999'
  const price=Number(body.match(/₱([0-9,]+)/)?.[1]?.replaceAll(',','')||0)
- const x={card,title,slug,body,date,price,i}
+ const sections=catalogDetails[slug]||{}
+ const x={card,title,slug,body,date,price,i,sections,searchable:(body+' '+Object.values(sections).flat().map(row=>row[1]).join(' ')).toLowerCase()}
  a.onclick=e=>{e.preventDefault();details(x)}
  if(travel){
  const save=card.querySelector('[aria-label^="Save"]')
@@ -59,16 +61,92 @@ function library(items,title){
  if(!items.size)element(modal,'p','No saved entries yet.')
  for(const x of items)element(modal,'button',x.title+(tracker.has(x)?' · '+tracker.get(x).status:''),()=>details(x))
 }
+const days=[trip]
 function showTrip(){
  openPanel('My trips')
- element(modal,'h3','Day 1')
- if(!trip.length)element(modal,'p','Add places from Explore to plan your day.')
- trip.forEach((x,i)=>{
- element(modal,'p',(i+1)+'. '+x.title)
- if(i)element(modal,'button','Move up',()=>{trip.splice(i,1);trip.splice(i-1,0,x);showTrip()})
- element(modal,'button','Remove',()=>{trip.splice(i,1);showTrip()})
+ modal.className='itinerary'
+ const total=element(modal,'p','')
+ let cost=0
+ days.forEach((items,index)=>{
+  const day=element(modal,'section','')
+  day.className='rounded-xl border border-border-subtle bg-canvas p-4'
+  const head=element(day,'h3','Day '+(index+1))
+  head.className='font-serif text-base font-medium text-ink'
+  if(days.length>1)element(day,'button','Remove day',()=>{days.splice(index,1);showTrip()})
+  if(!items.length)element(day,'p','Add a destination or a custom stop.')
+  items.forEach((x,i)=>{
+   const row=element(day,'div','')
+   row.className='stop'
+   cost+=x.price||0
+   element(row,'strong',(i+1)+'. '+x.title+(x.price?' · ₱'+x.price.toLocaleString('en-PH'):''))
+   if(x.slug)element(row,'button','Map',()=>{modal.close();openMap(x)})
+   for(const delta of [-1,1]){
+    const next=i+delta
+    if(items[next])element(row,'button',delta===1?'Move down':'Move up',()=>{
+     items.splice(i,1);items.splice(next,0,x);showTrip()
+    })
+   }
+   element(row,'button','Remove',()=>{items.splice(i,1);showTrip()})
+  })
+  const pick=element(day,'select','')
+  pick.setAttribute('aria-label','Add destination to day '+(index+1))
+  pick.add(new Option('Add destination…',''))
+  entries.filter(x=>!items.includes(x)).forEach(x=>pick.add(new Option(x.title,x.slug)))
+  pick.onchange=()=>{if(pick.value){items.push(entries.find(x=>x.slug===pick.value));showTrip()}}
+  const form=element(day,'form','')
+  const title=element(form,'input',''),price=element(form,'input','')
+  title.placeholder='Custom stop';title.required=true;title.maxLength=150
+  price.placeholder='Cost (PHP)';price.type='number';price.step='.01';price.min=0
+  for(const input of [title,price])input.setAttribute('aria-label',input.placeholder)
+  element(form,'button','Add stop').type='submit'
+  form.onsubmit=e=>{e.preventDefault();if(!title.value.trim())return say('Enter a stop name.');items.push({title:title.value.trim(),price:Number(price.value)});showTrip()}
  })
+ total.textContent='Estimated cost · ₱'+cost.toLocaleString('en-PH',{maximumFractionDigits:2})+' excluding unpriced stops'
+ element(modal,'button','Add day',()=>{days.push([]);showTrip();modal.scrollTop=modal.scrollHeight})
 }
+const states=['Interested','Preparing requirements','Submitted','Under review','Accepted','Rejected','Withdrawn']
+function planner(){
+ openPanel('Application tracker')
+ modal.className='planner stack'
+ element(modal,'p','Updates here never submit an application.').className='muted'
+ const bar=element(modal,'div','')
+ bar.className='tracker-filter'
+ const term=element(bar,'input','')
+ term.placeholder='Search scholarships';term.setAttribute('aria-label','Search tracker')
+ const filter=element(bar,'select',''),sort=element(bar,'select','')
+ filter.setAttribute('aria-label','Application status');sort.setAttribute('aria-label','Sort tracker')
+ filter.add(new Option('All statuses',''))
+ for(const state of states)filter.add(new Option(state,state))
+ for(const key of ['Last updated','Deadline','Scholarship','Status','Application date'])sort.add(new Option(key,key))
+ const box=element(modal,'div','')
+ box.style.overflow='auto'
+ function render(){
+  box.replaceChildren()
+  const rows=[...tracker].reverse().filter(([x,t])=>(!filter.value||t.status===filter.value)&&x.title.toLowerCase().includes(term.value.toLowerCase().trim()))
+  const value=([x,t])=>({'Deadline':x.date,'Scholarship':x.title,'Status':t.status,'Application date':t.date}[sort.value]||'')
+  rows.sort((a,b)=>value(a).localeCompare(value(b)))
+  if(!rows.length)return element(box,'p',tracker.size?'No records match these filters.':'Open a scholarship and select Track application.')
+  const table=element(box,'table','')
+  table.className='applications'
+  const columns=['Scholarship','Deadline','Applied','Status','Notes','Actions']
+  const head=table.createTHead().insertRow()
+  for(const column of columns)element(head,'th',column)
+  const tbody=table.createTBody()
+  for(const [x,t] of rows){
+   const row=tbody.insertRow()
+   const name=element(row,'th',x.title)
+   name.scope='row'
+   const values=[x.date==='9999'?'Not set':x.date,t.date||'Not set',t.status,t.notes||'—','']
+   values.forEach((v,i)=>{const cell=row.insertCell();cell.dataset.col=columns[i+1];cell.textContent=v})
+   const actions=row.lastElementChild
+   element(actions,'button','Edit',()=>track(x))
+   element(actions,'button','Remove',()=>{tracker.delete(x);render()})
+  }
+ }
+ term.oninput=filter.onchange=sort.onchange=render
+ render()
+}
+
 function track(x){
  openPanel(x.title)
  const form=element(modal,'form','')
@@ -77,23 +155,29 @@ function track(x){
  const date=element(element(form,'label','Application date'),'input','')
  date.type='date';date.max=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Manila'});date.value=data.date||''
  const status=element(element(form,'label','Application status'),'select','')
- for(const t of ['Interested','Preparing requirements','Submitted','Under review','Accepted','Rejected','Withdrawn'])status.add(new Option(t,t))
+ for(const t of states)status.add(new Option(t,t))
  status.value=data.status||'Interested'
  const notes=element(element(form,'label','Personal notes'),'textarea','')
  notes.maxLength=2000;notes.value=data.notes||''
  element(form,'button','Save changes').type='submit'
- form.onsubmit=e=>{e.preventDefault();tracker.set(x,{date:date.value,status:status.value,notes:notes.value});library(new Set(tracker.keys()),'Application tracker')}
+ form.onsubmit=e=>{e.preventDefault();tracker.delete(x);tracker.set(x,{date:date.value,status:status.value,notes:notes.value});planner()}
 }
 function details(x){
  openPanel(x.title)
  const image=x.card.querySelector('img')
  if(image)modal.append(image.cloneNode())
- for(const p of x.card.querySelectorAll('p,small'))element(modal,'p',p.textContent.trim())
- element(modal,'button',saved.has(x)?'Remove from saved':'Save',()=>{bookmark(x);details(x)})
+ const actions=element(modal,'div','')
+ actions.className='detail-actions'
+ element(actions,'button',saved.has(x)?'Remove from saved':'Save',()=>{bookmark(x);details(x)})
  if(travel){
- element(modal,'button','Add to trip',()=>{if(!trip.includes(x))trip.push(x);showTrip()})
- element(modal,'button','Map view',()=>{modal.close();openMap(x)})
- }else element(modal,'button','Track application',()=>track(x))
+ element(actions,'button','Add to trip',()=>{if(!days[0].includes(x))days[0].push(x);showTrip()})
+ element(actions,'button','Map view',()=>{modal.close();openMap(x)})
+ }else element(actions,'button','Track application',()=>track(x))
+ for(const [heading,items] of Object.entries(x.sections)){
+ const block=element(modal,'section','')
+ element(block,'h3',heading)
+ for(const [tag,value] of items)element(block,tag==='DT'?'strong':'p',value)
+ }
 }
 const suggestions=element(document.body,'datalist','')
 suggestions.id='suggestions'
@@ -105,10 +189,12 @@ function search(){
  const group={}
  all('input[type=checkbox]:checked').forEach(c=>(group[c.name]??=[]).push(c.parentElement.textContent.trim().toLowerCase()))
  visible=entries.filter(x=>{
- const text=x.body.toLowerCase()
+ const text=x.searchable
  if(!terms.every(t=>text.includes(t)))return false
  if(travel){
  const cat=$('#filter-cat'),area=$('#filter-area'),amount=+$('#filter-budget').value
+ const features=(x.sections['Facilities & amenities']||[]).map(row=>row[1])
+ if(!all('[name="amenities[]"]:checked').every(c=>features.includes(({wifi:'Wi-Fi',pool:'Swimming pool',parking:'Parking',accessible:'Accessible'})[c.value]+'\nAvailable')))return false
  return (!cat.value||text.includes(cat.selectedOptions[0].textContent.toLowerCase()))&&(!area.value||text.includes(area.selectedOptions[0].textContent.toLowerCase()))&&(!amount||x.price&&x.price<amount)
  }
  const by=$('[name=by]').value
@@ -125,6 +211,7 @@ function search(){
  }
 }
 query.oninput=search
+if(travel)for(const c of all('#contextual-filters select,#contextual-filters input'))c.onchange=search
 document.addEventListener('submit',e=>{
  e.preventDefault()
  if(e.target.closest('#localDialog'))return
@@ -153,7 +240,7 @@ if(!travel){
  nav.replaceChildren()
  for(const text of ['Saved','Tracker']){
  const a=element(nav,'a',text);a.href='#'
- a.onclick=e=>{e.preventDefault();library(text==='Saved'?saved:new Set(tracker.keys()),text)}
+ a.onclick=e=>{e.preventDefault();text==='Saved'?library(saved,text):planner()}
  }
  $('[name=sort]').onchange=search
  const filters=$('#filters'),panel=$('#filter-panel'),anchor=panel.parentElement
@@ -173,7 +260,7 @@ if(!travel){
  const menu=$('[aria-controls=mobile-menu]')||$('header button.grid')
  if(menu)menu.onclick=()=>nav.style.display=nav.style.display==='grid'?'none':'grid'
  for(const n of all('header nav')){const a=element(n,'a','Saved');a.href='#';a.onclick=e=>{e.preventDefault();library(saved,'Saved')}}
- for(const c of all('[name="amenities[]"],#filter-vibe')){c.disabled=true;c.title='Unavailable in this preview'}
+ for(const c of all('#filter-vibe')){c.disabled=true;c.title='Unavailable in this preview'}
 }
 for(const b of all('button[type=button]'))if(!b.onclick&&!b.closest('#destination-map'))b.onclick=()=>say()
 search()
@@ -204,7 +291,7 @@ function openMap(chosen){
  element(panel,'h2',x.title)
  element(panel,'p',x.card.querySelectorAll('p')[1]?.textContent||'')
  element(panel,'button','View details',()=>details(x))
- element(panel,'button','Add to trip',()=>{if(!trip.includes(x))trip.push(x);showTrip()})
+ element(panel,'button','Add to trip',()=>{if(!days[0].includes(x))days[0].push(x);showTrip()})
  const start=element(panel,'select','');start.setAttribute('aria-label','Starting point')
  entries.filter(y=>y!==x).forEach(y=>start.add(new Option(y.title,y.slug)))
  const status=element(panel,'p','');status.role='status'

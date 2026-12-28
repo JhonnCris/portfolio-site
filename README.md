@@ -16,12 +16,12 @@ The viewer mounts one application on demand. A new frame resets its session. Kee
 
 | Project | Interactive path | Limits |
 |---|---|---|
-| SSK Laundry | Returning customer, wash, machine, cash, pickup and sales | In-memory staff session and configured fixture prices. No administration or messages. |
-| IskoLink | Find, save and track a scholarship | Catalog snapshot. Local tracker and excerpt panels. |
-| LakbayLink | Browse, save, route and plan stops | Catalog snapshot and local road graph. One day. |
-| DormFinder | Choose campus, inspect rent and trace a walk | Fictional listings. Map tiles and optional campus routing need internet. |
-| WeDumbell | Review payment and update inventory | Local records only. No settlement, exports or general reports. |
-| FoodTrack | Choose a serving and log a meal | Compiled Flutter QA client. No camera or live services. |
+| SSK Laundry | Returning customer, wash, machine, cash, pickup and sales | In-memory staff session and configured fixture prices. Includes local bill payments. No administration or messages. |
+| IskoLink | Find, save and track a scholarship | Catalog snapshot. Local tracker, eligibility and application details. |
+| LakbayLink | Browse, save, route and plan stops | Catalog snapshot and local road graph. Multi-day itinerary stored in memory. |
+| DormFinder | Choose campus, trace a walk and update a review | Fictional listings. Map tiles and optional campus routing need internet. |
+| WeDumbell | Review payment and update inventory | Local records only. Period reports and CSV use local records. No settlement or external reporting. |
+| FoodTrack | Browse local Filipino food references, adjust a serving and log a meal | Compiled Flutter QA client. No camera or live services. |
 | AgriBuddy | Adjust sensor inputs and watch the OLED and indicators | Firmware simulation. Silent buzzer. |
 
 Do not edit generated Flutter or bundled staff code by hand. Rebuild in an isolated workspace from the authorized frontend and synthetic adapters. Never distribute credentials, debug symbols or production configurations. Browser tests must intercept contact submissions.

@@ -7,7 +7,9 @@ const machine_rates=[{size:'giant',kind:'wash',minutes:0,capacity_kg:8,price:75}
 const inventory=['Detergent','Laundry bag'].map((name,i)=>({id:i+1,name,unit_price:i?10:15,quantity_on_hand:30,unit:'pc',category:{name:'Supplies'}}))
 const baskets=['A01','A02','B01'].map((code,i)=>({id:i+1,code,status:'available'}))
 const attendance_today={clock_in:now()}
-const orders=[]
+const orders=[],expenses=[]
+const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Manila'})
+const statements=['Electricity','Water'].map((name,i)=>({id:i+1,name,period_month:today().slice(0,7),balance:i?1200:3600}))
 function fail(message){throw new window.sskUI.ApiError(message,422,{message,errors:{}})}
 function plan(lines){return lines.map(l=>({machine_id:+l.machine_id,machine:machines.find(m=>m.id===+l.machine_id),planned_usage_count:l.uses||1,usage_count:l.minutes?1:0}))}
 window.sskApi=async function api(path,opts={}){
@@ -16,6 +18,23 @@ window.sskApi=async function api(path,opts={}){
  const b=JSON.parse(opts.body||'{}')
  if(type==='bootstrap')return structuredClone({user:{id:1,name:"Front Desk"},markup_percent:10,customers,services,machines,machine_rates,inventory,detergents:[inventory[0]],snacks:[inventory[1]],baskets,available_baskets:baskets.filter(x=>x.status==='available'),attendance_today,attendance_recent:[attendance_today],active_laundry:orders.filter(o=>!['claimed','cancelled'].includes(o.status))})
  if(type==='history')return {orders:orders.filter(o=>o.status==='claimed')}
+ if(type==='bill-payment-options')return {statements:structuredClone(statements.filter(x=>x.balance>0))}
+ if(type==='expenses'||type==='bill-statements'&&action==='payments'){
+ if(!b.paid_on||b.paid_on>today())fail('Payment date must be today or earlier.')
+ const cents=Math.round(b.amount*100)
+ if(!Number.isFinite(cents)||cents<1||cents>1e9)fail('Enter a valid payment amount.')
+ if(b.reference_no?.length>80)fail('Use at most 80 characters for the reference.')
+ if(expenses.some(x=>x.client_token===b.client_token))fail('Payment already recorded.')
+ if(type==='bill-statements'){
+ const bill=statements.find(x=>x.id===+key)
+ if(!bill||cents>Math.round(bill.balance*100))fail('Payment exceeds the remaining balance.')
+ bill.balance=(Math.round(bill.balance*100)-cents)/100
+ document.querySelector('[data-staff-bill-balance]').textContent=bill.name+' · ₱'+bill.balance.toFixed(2)+' remaining.'
+ b.description=bill.name
+ }else if(!b.description?.trim()||b.description.length>160)fail('Enter an expense description.')
+ expenses.unshift({...b,amount:cents/100})
+ return {message:'Payment recorded.'}
+ }
  if(type==='attendance'){
  if(key==='clock-out')attendance_today.clock_out=now()
  else{attendance_today.clock_in=now();delete attendance_today.clock_out}

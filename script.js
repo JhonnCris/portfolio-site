@@ -22,11 +22,10 @@ if(box){
 }
 let context
 async function projects(){return context??=await fetch('/context.json').then(r=>r.json())}
-document.querySelectorAll('.choices button').forEach((b,i)=>b.onclick=async()=>{
- const data=await projects()
+document.querySelectorAll('.choices button').forEach((b,i)=>b.onclick=()=>{
  observer.disconnect()
  document.querySelectorAll('.choices button').forEach((el,j)=>{el.setAttribute('aria-pressed',i===j);$('#result').children[j].hidden=i!==j})
- showDemo(data[i].id)
+ if(box.dataset.id!==b.dataset.project||!box.shadowRoot)showDemo(b.dataset.project)
  if(innerWidth<=800)$('#result').scrollIntoView()
 })
 if($('#filter'))$('#filter').onchange=e=>document.querySelectorAll('article').forEach(el=>el.hidden=!!e.target.value&&!el.dataset.stack.split('|').includes(e.target.value))

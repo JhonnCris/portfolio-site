@@ -43,6 +43,14 @@ async function test(width,id){
  await click('[data-close-notice]')
  await click('[data-next-status=claimed]');await button('Yes, continue')
  await click('[data-close-notice]')
+ await nav('expenses')
+ await l('[data-staff-expense-bill]').selectOption('1')
+ await l('[data-staff-expense-date]').fill('2025-02-01')
+ await l('[data-staff-expense-amount]').fill('3800');await click('[data-save-staff-expense]')
+ await f.getByText(/exceeds the remaining/).waitFor()
+ await l('[data-staff-expense-amount]').fill('200');await click('[data-save-staff-expense]')
+ await l('[data-staff-expense-bill]').selectOption('1')
+ await f.getByText(/3400.00 remaining/).waitFor()
  await nav('sales')
  await l('[data-sale-row]').waitFor();assert.match(await l('[data-sale-row]').innerText(),/Ari Santos[\s\S]*paid[\s\S]*110/)
  }
@@ -50,6 +58,11 @@ async function test(width,id){
  const nav=async key=>{if(width<901)await click('#adminSidebarToggle');await click('a[href="/admin/'+key+'"]');await l('a[aria-current=page][href="/admin/'+key+'"]').waitFor({state:'attached'});if(width<901)await l('body.mobile-closed').waitFor()}
  await nav('payments');await click('[data-payment-action=approve]');await click('#adminConfirmAccept')
  await l('tbody tr[data-payment-status=Paid]').waitFor()
+ await nav('reports')
+ await f.locator('tfoot').filter({hasText:'1500.00'}).waitFor()
+ await l('[name=period]').selectOption('weekly');await button('Apply dates')
+ assert.equal(await f.locator('.record-table tbody tr').count(),7)
+ assert.match(await l('tfoot').innerText(),/1500/)
  await nav('users');await f.locator('tbody tr').filter({hasText:/Ana Rivera/}).filter({hasText:/Active/}).first().waitFor()
  await nav('inventory');await l('[name=name]').fill('Mat');await button('Add product')
  await l('[name=quantity]').fill('5');await button('Record movement')
@@ -64,6 +77,7 @@ async function test(width,id){
  await l('[name=q]').fill('xxxnomatch');assert.equal(await f.locator(card+':visible').count(),0)
  await l('[name=q]').fill(title.trim().split(' ')[0])
  await click(card+':visible '+(travel?'h2 a':'footer a'))
+ await f.locator('#localDialog section').filter({hasText:travel?'Key details':'Eligibility'}).first().waitFor()
  await f.locator('#localDialog').getByText('Save',{exact:true}).click()
  if(travel){
  await f.locator('#localDialog').getByText('Map view',{exact:true}).click()
@@ -73,16 +87,24 @@ async function test(width,id){
  await l('#place-panel [role=status]:not(:empty)').waitFor()
  await f.locator('#place-panel').getByText(/km ·/).waitFor()
  await f.locator('#place-panel').getByText('Add to trip').click()
- await button('Remove')
+ await button('Remove');await button('Add day');await l('input[placeholder="Custom stop"]').fill('Lunch');await l('input[placeholder="Cost (PHP)"]').fill('200');await click('.itinerary form button');await f.getByText(/Estimated cost · ₱200/).waitFor()
  }else{
  await button('Track application');await l('.tracker-fields select').selectOption('Submitted');await button('Save changes')
- await f.getByText(/· Submitted/).waitFor()
+ await f.locator('.applications').getByText('Submitted',{exact:true}).waitFor();await button('Edit');assert.equal(await l('.tracker-fields select').inputValue(),'Submitted');await button('Save changes')
  }
  }
  if(id==='dormfinder'){
  await l('#school').selectOption({index:1});await click('#toggleFilters');await click('#toggleFilters')
  await l('#placePicker').selectOption({index:1});await l('#walkFromMe').waitFor()
  await f.getByText(/Estimated walk/).first().waitFor();await click('#walkFromMe');await f.locator('#walkStatus').filter({hasText:/on foot|unavailable/}).waitFor({timeout:18000})
+ await click('#fullDetails')
+ await l('#reviewForm [name=stayed]').check()
+ await l('#reviewForm textarea').fill('Near campus');await click('#reviewForm button')
+ await f.locator('.review').filter({hasText:'Near campus'}).waitFor()
+ await l('#reviewForm [name=stayed]').check()
+ await l('#reviewForm textarea').fill('Quiet room');await click('#reviewForm button')
+ await f.locator('.review').filter({hasText:'Quiet room'}).waitFor()
+ assert.equal(await f.locator('.review').count(),1)
  }
  if(id==='agribuddy'){
  const soil=l('input[type=range]')
@@ -94,7 +116,7 @@ async function test(width,id){
  await l('flutter-view').waitFor({state:'attached',timeout:45000});await p.waitForTimeout(2500)
  const box=await demo.locator('iframe').boundingBox()
  const tap=async(x,y)=>{await p.mouse.click(box.x+x,box.y+(y<0?box.height+y:y));await p.waitForTimeout(600)}
- await tap(box.width*.3,-40);await tap(148,285);await tap(box.width-40,245);await tap(175,-35);await tap(175,-35);await tap(26,28);await tap(box.width*.5,-40)
+ await tap(box.width*.3,-40);await p.screenshot({path:'previews/catalog-'+width+'.png'});await tap(148,285);await tap(box.width-40,245);await tap(175,-35);await tap(175,-35);await tap(26,28);await tap(box.width*.5,-40)
  }
  }
  await p.waitForTimeout(350)
