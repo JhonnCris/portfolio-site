@@ -1,10 +1,11 @@
 @font-face{font-family:Manrope;src:url(/assets/manrope.woff2);font-display:swap;font-weight:200 800}
-@font-face{font-family:Source;src:url(/assets/sourceserif4.woff2);font-display:swap}
+@font-face{font-family:Source;src:url(/assets/source-serif-regular.woff2);font-display:swap;font-weight:400}
+@font-face{font-family:Source;src:url(/assets/source-serif-italic.woff2);font-display:swap;font-weight:400;font-style:italic}
 :root{color-scheme:dark;--ink:#f8faff;--muted:#c5d4f3;--sky:#acd5ff;--navy:#0a173b;--line:#374e80;--panel:#112653;--serif:Source,Georgia,serif;--pad:clamp(54px,6.2vw,96px);--radius:18px;scroll-padding-top:94px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:var(--navy)}body{margin:0 auto;width:min(89%,1250px);background:var(--navy);color:var(--ink);font:500 16px/1.65 Manrope,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font:400 clamp(52px,6.4vw,94px)/1.04 var(--serif);letter-spacing:-.038em;text-wrap:balance;overflow-wrap:anywhere;margin:20px 0 28px}
+h1,h2,h3{font:400 clamp(52px,6.4vw,94px)/1.12 var(--serif);letter-spacing:-.038em;text-wrap:balance;overflow-wrap:anywhere;margin:20px 0 28px}
 h2{font-size:clamp(42px,5.3vw,76px)}
 h3,article h2{font-size:clamp(28px,2.7vw,42px);line-height:1.12;letter-spacing:-.035em;margin:14px 0}
 em,.brand span{color:var(--sky)}
@@ -33,14 +34,14 @@ nav [aria-current]{color:white;text-decoration:underline;text-underline-offset:8
 #toggle{display:none}
 .actions,.links{flex-wrap:wrap}
 .actions{margin-top:30px}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:46px;background:#d4eaff;color:#10245b;border:0;border-radius:9px;padding:12px 19px;font:750 15px/1.45 Manrope,Arial,sans-serif;transition:background .2s,transform .2s}
+.cta{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:46px;background:#d4eaff;color:#10245b;border:0;border-radius:9px;padding:12px 19px;font:750 15px/1.45 Manrope,Arial,sans-serif;transition:background .2s,transform .2s}
 .cta:hover,.showroom .cta:hover{background:white;color:#10245b;transform:translateY(-2px)}
 main>section,footer{padding:var(--pad) 0;border-bottom:1px solid var(--line)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
 .split>*,.explore>*,article>*,form>*{min-width:0}
 .hero,.bio,.contact,.expert,footer{position:relative;isolation:isolate}
 .hero:before,.bio:before,.contact:before,.expert:before,footer:before{content:"";position:absolute;inset:-112px calc(50% - 50vw) 0;z-index:-1;background:url(/assets/lines.svg) right center/65% auto no-repeat,radial-gradient(ellipse at 84% 46%,#244bb5,transparent 60%),linear-gradient(130deg,#081633,#10275d)}
-.hero,.bio{grid-template-columns:1.3fr 1fr;gap:6%;padding:clamp(66px,7vw,114px) 0}
+.hero,.bio{grid-template-columns:1.3fr 1fr;gap:6%;padding:clamp(66px,6.2vw,104px) 0}
 .hero h1{font-size:clamp(66px,7.45vw,108px);letter-spacing:-.048em;line-height:.99;margin:28px 0}
 .hero h1 em{font-size:1.12em}
 .portrait{margin:0 auto;width:95%;max-width:470px;position:relative;padding:9px;border:1px solid #97b9ff85;background:#b4d6ff24;border-radius:49% 49% 22px 22px;box-shadow:0 30px 55px #020d343d}
@@ -52,7 +53,7 @@ figcaption span{color:var(--sky);text-align:right}
 .feature{grid-template-columns: .82fr 1.18fr}
 .profile-note,.process,.story,.contact{align-items:start}
 .profile-note .lead{margin-top:20px}
-.capabilities{padding-bottom:0;border:0}
+.capabilities{border:0}
 .disciplines,.stack .skill,.work-list article{border-top:1px solid var(--line)}
 .discipline{display:grid;grid-template-columns:4% 29% 1fr auto;align-items:center;gap:3%;padding:30px 0;border-bottom:1px solid var(--line)}
 .discipline p,.discipline h3,.process h2,.profile-note h2{margin:0}
@@ -100,6 +101,8 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:clamp(18px,2.5v
 label{display:block;font-size:14px;font-weight:700}
 input,textarea,select{width:100%;max-width:100%;display:block;margin-top:7px;background:#091a3d;color:var(--ink);border:1px solid #6784ba;border-radius:8px;padding:12px;font:500 16px/1.45 Manrope,Arial,sans-serif}
 textarea{resize:vertical}
+textarea[name=Project]{height:142px;min-height:142px}
+input,select{min-height:48px}
 #filter{max-width:330px;margin-bottom:36px}
 form .wide,form small,#notice,#draft{grid-column:1/-1}
 form .actions{margin:0;gap:12px}
@@ -109,7 +112,7 @@ form small{font:500 13px/1.5 Manrope,sans-serif;text-transform:none;letter-spaci
 #draft textarea{margin-bottom:14px}
 footer{border:0;padding-bottom:32px}
 footer:before{inset:0 calc(50% - 50vw);background-position:right 30%,center,center}
-.end{padding-bottom:var(--pad)}
+.end{padding:12px 0 var(--pad)}
 .end h2{margin:14px 0 20px}
 .address{font-size:clamp(16px,2vw,26px);overflow-wrap:anywhere}
 .links{border-top:1px solid #6c85b9;padding-top:28px}
@@ -172,7 +175,7 @@ nav a:focus-visible{outline-offset:2px}
 main>section.showroom{content-visibility:visible;contain:none;border:none;background:#0a173b;color:white;position:relative;isolation:isolate;scroll-margin-top:84px}
 .showroom:before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:radial-gradient(ellipse at 88% 23%,#1d3f98 0,transparent 43%),#0a173b}
 .showroom .display-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:36px}
-.showroom h2{margin:10px 0 0;font-size:clamp(42px,5.3vw,76px);line-height:1.04}
+.showroom h2{margin:10px 0 0;font-size:clamp(42px,5.3vw,76px);line-height:1.12}
 .showroom h2 em,.showroom small{color:#a9d4ff}
 .showroom small{font:600 12px/1.55 ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}
 .showroom a{color:white;text-underline-offset:5px}
@@ -196,7 +199,7 @@ main>section.showroom{content-visibility:visible;contain:none;border:none;backgr
 .showroom .spot:nth-child(6) img{object-fit:contain;object-position:center;background:#fff}
 #play,#result,#workflow{scroll-margin-top:108px}
 .showroom :focus-visible{outline:3px solid #ffcd66;outline-offset:3px}
-.showroom #play .demo{margin-top:34px}
+.showroom #play .demo{margin-top:clamp(40px,3.4vw,50px)}
 @media(max-width:980px){
  .showroom .spot:not([hidden]){grid-template-columns:1fr;padding:22px;gap:22px}
  .showroom .display-shot,.showroom .spot:nth-child(6) .display-shot{width:100%;transform:none}
