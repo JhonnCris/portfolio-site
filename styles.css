@@ -206,6 +206,8 @@ main>section.showroom{content-visibility:visible;contain:none;border:none;backgr
  .showroom .display-shot img{height:190px;object-fit:contain;object-position:center}.showroom .spot:nth-child(6) .display-shot{display:flex;gap:8px;width:fit-content;max-width:100%}.showroom .spot:nth-child(6) img{width:auto;max-width:48%}
 }
 @media(max-width:800px){
+ main>section.showroom{padding-top:42px}
+ .showroom #play .demo{margin-top:52px}
  .showroom .explore{grid-template-columns:1fr;gap:24px}
  .showroom .choices{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:0 8px}
  .showroom .choices button{font-size:14px;padding:11px 6px;gap:6px}
